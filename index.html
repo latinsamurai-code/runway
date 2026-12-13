@@ -20,7 +20,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:300 17
 body{display:flex;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 
 nav{width:250px;flex:none;border-right:1px solid var(--line);padding:44px 18px 22px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
-.mark{padding:0 14px;font:500 22px/1 var(--mark);letter-spacing:.42em;color:var(--ink)}
+.mark{cursor:pointer;padding:0 14px;font:500 22px/1 var(--mark);letter-spacing:.42em;color:var(--ink)}
 .cl{display:none}
 .place-tag{padding:12px 14px 34px;font:400 11px var(--sans);color:var(--sub);letter-spacing:.24em;text-transform:uppercase}
 nav button{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border:0;background:none;color:var(--ink);font:300 17px var(--sans);text-align:left}
@@ -91,6 +91,20 @@ input::placeholder{color:#a39b8e}
 .place:after{content:"\203A";font:300 26px var(--sans);color:#b4ab9d}
 .pd .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 26px;font-size:15px;color:var(--sub)}
 .pd .meta b{display:block;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 44px}
+@media (orientation:landscape){
+  section{max-width:1040px}
+  .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cols>div>.gh:first-child{margin-top:0}
+  #menu,#svcs,#places{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}
+  #menu>.row:nth-child(2),#svcs>.svc:nth-child(2),#places>.svc:nth-child(2){border-top:0}
+  h2{font-size:46px}.lead{margin-bottom:22px}.gh{margin-top:26px}
+  .row{padding:13px 2px}.svc{padding:15px 2px}.item small{margin-top:0}
+  .choice .pick{padding:14px}.opts{margin-top:10px}
+  #welcome{max-width:1040px}
+  .orders .row{padding:4px 2px}.orders .x{min-height:36px}
+  #times .opt{padding:0 12px}
+}
 @media (orientation:portrait){body{flex-direction:column}
   nav{width:auto;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
   nav .mark,nav .place-tag,nav .cl{display:none}nav button{white-space:nowrap;min-height:44px}nav .sos{margin:0 0 0 8px}
@@ -138,6 +152,7 @@ input::placeholder{color:#a39b8e}
     <div class="eye">Breakfast</div>
     <h2>Good morning.</h2>
     <p class="lead">One main and one fresh for each guest, served 7:30 – 9:30 am. Build each plate, then send the order to our team.</p>
+    <div class="cols"><div>
     <div class="gh">I &nbsp; The main &nbsp;·&nbsp; choose one</div>
     <div class="choice">
       <button class="pick" data-m="Eggs"><h3>Eggs</h3><p>with pork bacon, chicken sausage, vegetables, toast and avocado</p></button>
@@ -152,7 +167,8 @@ input::placeholder{color:#a39b8e}
       <button class="pick" data-f="Fruit juice"><h3>Fruit juice</h3><p>freshly squeezed</p></button>
     </div>
     <div class="opts" id="fresh-opts"></div>
-    <button class="btn sec" id="add-plate" style="width:100%;margin-top:26px">Add this plate</button>
+    <button class="btn sec" id="add-plate" style="width:100%;margin-top:22px">Add this plate</button>
+    </div><div>
     <div class="gh">Your order</div>
     <div class="group orders" id="plates"><div class="row"><span class="k">No plates yet</span></div></div>
     <div class="gh">Serving time</div>
@@ -160,12 +176,14 @@ input::placeholder{color:#a39b8e}
     <div class="gh">Your name</div>
     <input id="bwho" placeholder="e.g. Sam">
     <button class="go" id="send-bf" style="width:100%">Send breakfast order</button>
-    <p class="lead" style="font-size:15px;margin-top:16px">Please let us know of any food allergies.</p>
+    <p class="lead" style="font-size:15px;margin-top:14px">Please let us know of any food allergies.</p>
+    </div></div>
   </section>
 
   <section id="info">
     <div class="eye">House info</div>
     <h2>Good to <em>know.</em></h2>
+    <div class="cols"><div>
     <div class="group">
       <div class="row"><span class="k">Check-in</span><span class="v">From 15:00</span></div>
       <div class="row"><span class="k">Check-out</span><span class="v">By 11:00</span></div>
@@ -179,6 +197,7 @@ input::placeholder{color:#a39b8e}
       <div class="row">The water from the taps is filtered.</div>
       <div class="row">Please tell us before inviting visitors.</div>
     </div>
+    </div><div>
     <div class="gh">Emergency</div>
     <div class="group">
       <div class="row"><span class="k">General emergency</span><span class="v big acc">112</span></div>
@@ -193,6 +212,7 @@ input::placeholder{color:#a39b8e}
     </div>
     <div class="gh">Pharmacy</div>
     <div class="group"><div class="row"><span class="k">Nearest apotek</span><span class="v">Ask the concierge</span></div></div>
+    </div></div>
   </section>
 
   <section id="drinks">
@@ -369,6 +389,7 @@ var tabs=document.querySelectorAll("nav button"),secs=document.querySelectorAll(
 tabs.forEach(function(b){b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24">'+ICONS[b.dataset.i||b.dataset.t]+'</svg>')});
 function closeSvc(){$("svc-detail").style.display="none";$("svc-list").style.display="block"}
 function show(id){closeSvc();if(window.closePlace)closePlace();tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===id&&!b.classList.contains("sos"))});secs.forEach(function(s){s.classList.toggle("on",s.id===id)});main.scrollTop=0}
+document.querySelector("nav .mark").onclick=function(){show("welcome")};
 tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);if(b.classList.contains("sos"))setTimeout(function(){var h=document.querySelectorAll("#info .gh")[1];h&&main.scrollTo(0,h.offsetTop-30)},0)}});
 
 $("ssid").textContent=CONFIG.wifiName;$("pw").textContent=CONFIG.wifiPass;
