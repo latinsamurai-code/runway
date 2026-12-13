@@ -175,10 +175,11 @@ input::placeholder{color:#a39b8e}
     <div class="group orders" id="plates"><div class="row"><span class="k">No plates yet</span></div></div>
     <div class="gh">Serving time</div>
     <div class="opts" id="times"></div>
+    <button class="pick" id="float-bf" style="margin-top:12px;padding:10px 14px"><h3>Serve it floating in the pool</h3><p>Floating tray and flowers, IDR 300,000 – 350,000</p></button>
     <div class="gh">Your name</div>
     <input id="bwho" placeholder="e.g. Sam">
     <button class="go" id="send-bf" style="width:100%">Send breakfast order</button>
-    <p class="lead" style="font-size:15px;margin-top:14px">Please let us know of any food allergies.</p>
+    <p class="lead" style="font-size:15px;margin:8px 0 0">Please let us know of any food allergies.</p>
     </div></div>
   </section>
 
@@ -296,11 +297,11 @@ var MENU = [["Bintang beer",P],["Fresh coconut",P],["Iced tea",P],["Balinese cof
   ["Chips &amp; peanuts",P],["Fruit plate",P],["Toast &amp; jam",P]];
 var OR="On request"; // no price set yet
 var SERVICES = [
-  {n:"Floating brunch",tag:"In your private pool \u00b7 any time of day",
-   d:"A brunch tray that floats in your private pool, served whenever you like.",
-   inc:["Floating tray","Fresh tropical fruits","Eggs, toast and pastries","Juice","Coffee or tea","Simple flower decoration"],
-   know:["Price is for 2 people","Order a few hours ahead","Please tell us any allergies"],
-   price:"IDR 350,000",unit:"for 2 people",msg:"Hi, I'd like the floating brunch. Date / time / number of guests: "},
+  {n:"Floating breakfast",tag:"Your breakfast, served in the pool",
+   d:"Your complimentary breakfast, served on a floating tray in your private pool and decorated with flowers.",
+   inc:["Floating tray","Flower decoration","Your breakfast from our menu"],
+   know:["Breakfast itself is complimentary","The price is for the floating arrangement","Choose it on the Breakfast page, or ask us"],
+   price:"IDR 300,000 \u2013 350,000",unit:"added to your breakfast",msg:"Hi, we'd like our breakfast served floating in the pool. Date / time: "},
   {n:"Balinese massage",tag:"In the villa \u00b7 1 hour",
    d:"A traditional Balinese massage to relax your muscles and refresh your mind, in the comfort of the villa.",
    inc:["1 hour massage","Therapist comes to the villa"],
@@ -464,11 +465,12 @@ $("add-plate").onclick=function(){
   plates.push((bf.mo==="Omelette"?"Omelette":bf.mo+" "+bf.m.toLowerCase())+" + "+(bf.f==="Fruit juice"?bf.fo+" juice":"Fruit platter"));
   bf.m=bf.mo=bf.f=bf.fo=null;bfRender();
 };
+$("float-bf").onclick=function(){bf.fl=!bf.fl;this.classList.toggle("on",bf.fl)};
 $("send-bf").onclick=function(){
   if(!plates.length){alert("Please add at least one plate.");return}
   if(!bf.t){alert("Please choose a serving time.");return}
   var who=$("bwho").value.trim();
-  location.href=wa("staff","Breakfast order"+(who?" ("+who+")":"")+" for "+bf.t+" am:\n"+plates.map(function(p,i){return (i+1)+". "+p}).join("\n"));
+  location.href=wa("staff","Breakfast order"+(who?" ("+who+")":"")+" for "+bf.t+" am:\n"+plates.map(function(p,i){return (i+1)+". "+p}).join("\n")+(bf.fl?"\n\nPlease serve it as a floating breakfast in the pool.":""));
 };
 bfRender();
 
