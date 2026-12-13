@@ -92,7 +92,7 @@ input::placeholder{color:#a39b8e}
   <button data-t="drinks">Drinks &amp; Snacks</button>
   <button data-t="music">Music &amp; TV</button>
   <button data-t="go">Getting around</button>
-  <button data-t="extras">Extra services</button>
+  <button data-t="extras">Experiences</button>
   <button data-t="sidemen">Sidemen guide</button>
   <button data-t="share">Feedback &amp; share</button>
   <button data-t="info" class="sos" data-i="sos">Emergency</button>
@@ -183,9 +183,9 @@ input::placeholder{color:#a39b8e}
 
   <section id="extras">
     <div id="svc-list">
-      <div class="eye">Extra services</div>
+      <div class="eye">Experiences</div>
       <h2>Make it <em>special.</em></h2>
-      <p class="lead">Tap a service to see details and prices.</p>
+      <p class="lead">Tap an experience to see details and prices.</p>
       <div class="group" id="svcs"></div>
     </div>
     <div id="svc-detail" style="display:none"></div>
@@ -225,24 +225,49 @@ var P = "IDR 000,000"; // placeholder price, replace later
 var MENU = [["Bintang beer",P],["Fresh coconut",P],["Iced tea",P],["Balinese coffee",P],
   ["Chips &amp; peanuts",P],["Fruit plate",P],["Toast &amp; jam",P]];
 var SERVICES = [
-  {n:"BBQ",tag:"By the pool or on the terrace",
-   d:"A private BBQ prepared and cleaned up by our team, with a grill set up wherever you like.",
-   inc:["Grill and charcoal","Marinated meat, fish and vegetables","Salads and sides","Setup and cleanup"],
-   know:["Book by noon for the same evening","Please tell us any allergies"],
-   price:P,unit:"per person",msg:"Hi, I'd like to book a BBQ. Date / time / number of guests: "},
+  {n:"Floating breakfast",tag:"In your private pool",
+   d:"Breakfast served on a floating tray in the pool, with the valley in front of you.",
+   inc:["Breakfast on a floating tray","Set up in your private pool"],
+   know:["Order the evening before","Please tell us any allergies"],
+   price:P,unit:"per tray",msg:"Hi, I'd like a floating breakfast. Date / time / number of guests: "},
   {n:"Massage",tag:"In the villa",
    d:"A traditional Balinese massage by a trained therapist, in the comfort of the villa.",
-   inc:["Therapist comes to you","Oils and towels","60 or 90 minutes"],
-   know:["Book at least 3 hours ahead","Couples can be side by side"],
-   price:P,unit:"per person, 60 min",msg:"Hi, I'd like to book a massage. Date / time / number of people: "},
-  {n:"Drone photo shoot",tag:"Golden hour over the valley",
-   d:"An aerial photo and video session of the villa and the valley around it.",
-   inc:["About 20 minutes of flying","Edited photos and a short clip","Delivered within 48 hours"],
-   know:["Weather dependent","Best around sunrise or sunset"],
-   price:P,unit:"per session",msg:"Hi, I'd like to book a drone photo shoot. Date / time: "},
+   inc:["Therapist comes to you","Oils and towels"],
+   know:["Book a few hours ahead","Couples can be side by side"],
+   price:P,unit:"per person",msg:"Hi, I'd like to book a massage. Date / time / number of people: "},
+  {n:"Yoga",tag:"Private class at the villa",
+   d:"A private yoga class with a local teacher, in the open pavilion or by the pool.",
+   inc:["Teacher comes to the villa","Mats provided"],
+   know:["Mornings are coolest","Groups welcome"],
+   price:P,unit:"per person",msg:"Hi, I'd like to book a yoga class. Date / time / number of people: "},
+  {n:"Fire pit evening",tag:"Under the stars",
+   d:"We light the fire pit for you, for a long evening by the flames.",
+   inc:["Fire lit and looked after by our team"],
+   know:["Book by the afternoon","Weather dependent"],
+   price:P,unit:"per evening",msg:"Hi, I'd like to book the fire pit. Date / time: "},
+  {n:"Balinese cooking class",tag:"Learn the island's flavours",
+   d:"Cook traditional Balinese dishes with a local cook, then sit down to eat what you made.",
+   inc:["Ingredients","A meal of the dishes you cook"],
+   know:["Book a day ahead","Please tell us any allergies"],
+   price:P,unit:"per person",msg:"Hi, I'd like to book a cooking class. Date / number of people: "},
+  {n:"Silver class",tag:"Make your own jewellery",
+   d:"A hands-on silversmith workshop. Design and make your own piece of silver jewellery to take home.",
+   inc:["Silver and tools","Guidance from a local silversmith","The piece you make"],
+   know:["Book a day ahead","Transport can be arranged"],
+   price:P,unit:"per person",msg:"Hi, I'd like to book a silver class. Date / number of people: "},
+  {n:"River rafting",tag:"White water near Sidemen",
+   d:"A half day on the river through jungle gorges, with an experienced guide.",
+   inc:["Guide and safety equipment","Transfers can be arranged"],
+   know:["Book a day ahead","Bring a change of clothes"],
+   price:P,unit:"per person",msg:"Hi, I'd like to book rafting. Date / number of people: "},
+  {n:"Day tour",tag:"East Bali with a private driver",
+   d:"A day out with a private car and driver. Temples, water palaces, rice terraces or the coast, at your pace.",
+   inc:["Private car and driver","Your own itinerary"],
+   know:["Tell us what you would like to see","Book a day ahead"],
+   price:P,unit:"per car",msg:"Hi, I'd like a day tour. Date / number of people / places: "},
   {n:"Airport transfer",tag:"Private car with driver",
    d:"A private car from Ngurah Rai Airport (DPS) to the villa, or back.",
-   inc:["Driver meets you at arrivals","Flight monitoring","Water and a cool towel"],
+   inc:["Driver meets you at arrivals","Flight monitoring"],
    know:["About 2 hours each way","Send us your flight number"],
    price:P,unit:"one way",msg:"Hi, I'd like an airport transfer. Flight number / date / time: "}
 ];
@@ -294,7 +319,7 @@ $("send-order").onclick=function(){
 $("svcs").innerHTML=SERVICES.map(function(s,i){return '<button class="svc" data-i="'+i+'"><div><b>'+s.n+'</b><span>'+s.tag+'</span></div><em>'+s.price+'</em></button>'}).join("");
 $("svcs").onclick=function(e){var b=e.target.closest(".svc");if(!b)return;var s=SERVICES[+b.dataset.i];
   var ul=function(a){return a.map(function(x){return "<li>"+x+"</li>"}).join("")};
-  $("svc-detail").innerHTML='<button class="back" id="svc-back">&lsaquo; All services</button><div class="eye">'+s.tag+'</div><h2>'+s.n+'</h2><p class="lead" style="margin-bottom:22px">'+s.d+'</p>'+
+  $("svc-detail").innerHTML='<button class="back" id="svc-back">&lsaquo; All experiences</button><div class="eye">'+s.tag+'</div><h2>'+s.n+'</h2><p class="lead" style="margin-bottom:22px">'+s.d+'</p>'+
     '<div class="group price"><span class="k" style="color:var(--sub)">Price</span><div>'+s.price+'</div><small>'+s.unit+'</small></div>'+
     '<div class="two"><div class="group"><span class="gh" style="margin:0">Included</span><ul>'+ul(s.inc)+'</ul></div><div class="group"><span class="gh" style="margin:0">Good to know</span><ul>'+ul(s.know)+'</ul></div></div>'+
     '<a class="btn" href="'+wa("concierge",s.msg)+'">Request on WhatsApp</a>';
