@@ -59,7 +59,8 @@ input::placeholder{color:#a39b8e}
 .hero{position:relative;overflow:hidden;color:#fff;padding:44px 48px;height:clamp(320px,calc(100vh - 250px),1000px);margin:-34px -48px 24px;display:flex;flex-direction:column;justify-content:flex-start;background:#2a2620}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,18,15,.5),rgba(20,18,15,.18) 38%,rgba(20,18,15,0) 55%)}
-.hero>*:not(img){position:relative;z-index:2}
+.hero>*:not(img){position:relative;z-index:2;pointer-events:none}
+#welcome .hero{touch-action:none;cursor:grab}
 .hero .eye{color:rgba(255,255,255,.85)}.hero h2{color:#fff;margin-bottom:10px}
 .hero p{max-width:460px;margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.85)}
 .wgrid{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
@@ -128,7 +129,7 @@ input::placeholder{color:#a39b8e}
 <main>
   <section id="welcome" class="on">
     <div class="hero">
-      <img src="img/welcome.jpg" alt="">
+      <img src="img/welcome.jpg" alt="" id="hero-img" draggable="false">
       <div class="eye">Welcome to Runway</div>
       <h2>Make yourself at home.</h2>
       <p>Scan a code with your phone, or use this iPad. To return here, press the round button and tap the Runway icon.</p>
@@ -464,7 +465,18 @@ $("send-bf").onclick=function(){
 };
 bfRender();
 
-function reset(){clearTimeout(timer);timer=setTimeout(function(){show("welcome")},90000)}
+// Welcome photo: drag up / down to pan, text stays put
+(function(){
+  var hero=document.querySelector("#welcome .hero"),img=$("hero-img"),DEF=55,pos=DEF,startY=0,startPos=0,drag=false;
+  function overflow(){var w=hero.clientWidth,h=hero.clientHeight,r=(img.naturalHeight||3)/(img.naturalWidth||4);return Math.max(1,w*r-h)}
+  function set(p){pos=Math.max(0,Math.min(100,p));img.style.objectPosition="50% "+pos+"%"}
+  hero.addEventListener("pointerdown",function(e){drag=true;startY=e.clientY;startPos=pos;img.style.transition="none";hero.setPointerCapture(e.pointerId)});
+  hero.addEventListener("pointermove",function(e){if(drag)set(startPos-(e.clientY-startY)/overflow()*100)});
+  function end(){drag=false;img.style.transition="object-position .6s ease"}
+  hero.addEventListener("pointerup",end);hero.addEventListener("pointercancel",end);
+  window.resetHero=function(){img.style.transition="object-position 1.2s ease";set(DEF)};
+})();
+function reset(){clearTimeout(timer);timer=setTimeout(function(){show("welcome");window.resetHero&&resetHero()},90000)}
 ["touchstart","click","scroll"].forEach(function(ev){document.addEventListener(ev,reset,{passive:true})});reset();
 ["gesturestart","gesturechange"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()})});
 function wake(){try{navigator.wakeLock&&navigator.wakeLock.request("screen")}catch(e){}}
