@@ -75,7 +75,7 @@ input::placeholder{color:#a39b8e}
 .svc div{flex:1}.svc b{display:block;font:400 19px/1.3 var(--sans)}.svc span{font-size:15px;color:var(--sub)}
 .svc em{font:normal 400 15px var(--sans);color:var(--sub)}.svc:after{content:"\203A";font:300 26px var(--sans);color:#b4ab9d}
 .back{border:0;background:none;color:var(--ink);padding:0;margin-bottom:28px;font:400 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;min-height:44px}
-.price{padding:24px 2px}.price div{font:300 48px/1.05 var(--sans);margin-top:6px}.price small{color:var(--sub);font-size:15px}
+.price{padding:24px 2px}.price div{font:400 22px/1.2 var(--sans);margin-top:4px}.price small{color:var(--sub);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:14px 0 30px}
 .two .group{padding:18px 2px}.two ul{margin:10px 0 0;padding-left:18px;font-size:17px;line-height:1.8}
 
@@ -296,11 +296,11 @@ var MENU = [["Bintang beer",P],["Fresh coconut",P],["Iced tea",P],["Balinese cof
   ["Chips &amp; peanuts",P],["Fruit plate",P],["Toast &amp; jam",P]];
 var OR="On request"; // no price set yet
 var SERVICES = [
-  {n:"Floating breakfast",tag:"In your private pool",
-   d:"Start your morning with breakfast served on a floating tray in the privacy of your own pool.",
+  {n:"Floating brunch",tag:"In your private pool \u00b7 any time of day",
+   d:"A brunch tray that floats in your private pool, served whenever you like.",
    inc:["Floating tray","Fresh tropical fruits","Eggs, toast and pastries","Juice","Coffee or tea","Simple flower decoration"],
-   know:["Price is for 2 people","Order the day before","Please tell us any allergies"],
-   price:"IDR 350,000",unit:"for 2 people",msg:"Hi, I'd like a floating breakfast. Date / time / number of guests: "},
+   know:["Price is for 2 people","Order a few hours ahead","Please tell us any allergies"],
+   price:"IDR 350,000",unit:"for 2 people",msg:"Hi, I'd like the floating brunch. Date / time / number of guests: "},
   {n:"Balinese massage",tag:"In the villa \u00b7 1 hour",
    d:"A traditional Balinese massage to relax your muscles and refresh your mind, in the comfort of the villa.",
    inc:["1 hour massage","Therapist comes to the villa"],
@@ -311,6 +311,11 @@ var SERVICES = [
    inc:["1 hour class","Teacher comes to the villa"],
    know:["Price is per person, per hour","Mornings are coolest"],
    price:"IDR 250,000",unit:"per person, per hour",msg:"Hi, I'd like to book a yoga class. Date / time / number of people: "},
+  {n:"Tibetan sound healing",tag:"Singing bowls \u00b7 60 minutes",
+   d:"A meditative session with Tibetan singing bowls and other sound instruments. It starts with grounding and gentle relaxation, then you rest while the sounds and vibrations wash over you.",
+   inc:["60 minute session","Singing bowls and sound instruments","Price is for 2 guests"],
+   know:["All levels welcome, no experience needed","Wear something comfortable","Book a day ahead"],
+   price:"IDR 1,600,000",unit:"for 2 guests",msg:"Hi, I'd like to book Tibetan sound healing. Date / time: "},
   {n:"Silver jewellery class",tag:"At Agung Silver, Sidemen \u00b7 about 2 hours",
    d:"Discover Balinese craftsmanship and make your own piece of silver jewellery, with guidance from a local artisan.",
    inc:["5 grams of pure silver","Guidance from a local artisan","The piece you make, to take home"],
