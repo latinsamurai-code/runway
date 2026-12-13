@@ -11,16 +11,16 @@
 <meta name="theme-color" content="#f6f3ee">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
 :root{--bg:#f6f3ee;--card:#fbf9f5;--ink:#1d1b18;--sub:#6f685e;--line:#ddd5c8;--sos:#9b3b2e;
-  --serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,-apple-system,"Helvetica Neue",Arial,sans-serif;--mark:Italiana,"Cormorant Garamond",serif}
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,-apple-system,"Helvetica Neue",Arial,sans-serif;--mark:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
 body{display:flex;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 
 nav{width:250px;flex:none;border-right:1px solid var(--line);padding:44px 18px 22px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
-.mark{padding:0 14px;font:400 22px/1 var(--mark);letter-spacing:.44em;color:var(--ink)}
+.mark{padding:0 14px;font:500 22px/1 var(--mark);letter-spacing:.42em;color:var(--ink)}
 .cl{display:none}
 .place-tag{padding:12px 14px 34px;font:400 11px var(--sans);color:var(--sub);letter-spacing:.24em;text-transform:uppercase}
 nav button{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border:0;background:none;color:var(--ink);font:300 17px var(--sans);text-align:left}
@@ -45,11 +45,11 @@ h2 em{font-style:italic}
 .btn.sec{background:none;color:var(--ink);border:1px solid var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{display:block;text-decoration:none;color:var(--ink);padding:26px 24px;background:var(--card);border:1px solid var(--line)}
-.card b{display:block;font:italic 400 28px/1.1 var(--serif);margin:18px 0 4px}
+.card b{display:block;font:400 19px/1.3 var(--sans);margin:18px 0 2px}
 .card span{font-size:15px;color:var(--sub)}
-.chip{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);color:var(--ink);font:400 18px var(--mark);font-style:normal}
+.chip{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);color:var(--ink);font:400 16px var(--sans);font-style:normal}
 
-.item b{display:block;font:italic 400 24px/1.2 var(--serif)}.item small{display:block;color:var(--sub);font-size:14px;margin-top:2px}
+.item b{display:block;font:400 18px/1.3 var(--sans)}.item small{display:block;color:var(--sub);font-size:14px;margin-top:2px}
 .qty{display:flex;align-items:center;border:1px solid var(--line)}
 .qty button{width:52px;height:46px;border:0;background:none;color:var(--ink);font:300 24px var(--sans)}
 .qty span{min-width:26px;text-align:center;font:400 18px var(--sans)}
@@ -57,7 +57,7 @@ input{-webkit-user-select:text;user-select:text;font:300 18px var(--sans);width:
 input::placeholder{color:#a39b8e}
 
 .hero{position:relative;overflow:hidden;color:#fff;padding:40px 42px;min-height:380px;margin-bottom:24px;display:flex;flex-direction:column;justify-content:flex-end;background:#2a2620}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,18,15,.72),rgba(20,18,15,.25) 55%,rgba(20,18,15,0) 85%)}
 .hero>*:not(img){position:relative;z-index:2}
 .hero .eye{color:rgba(255,255,255,.85)}.hero h2{color:#fff;margin-bottom:10px}
@@ -68,16 +68,29 @@ input::placeholder{color:#a39b8e}
 #qrs span{font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sub)}
 
 .place{flex-direction:column;align-items:flex-start;gap:4px}
-.place h4{margin:0;font:italic 400 26px/1.15 var(--serif)}.place p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}
+.place h4{margin:0;font:400 19px/1.3 var(--sans)}.place p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}
 .svc{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:22px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink)}
 .group>.svc:first-child{border-top:0}
-.svc div{flex:1}.svc b{display:block;font:italic 400 30px/1.1 var(--serif)}.svc span{font-size:15px;color:var(--sub)}
+.svc div{flex:1}.svc b{display:block;font:400 19px/1.3 var(--sans)}.svc span{font-size:15px;color:var(--sub)}
 .svc em{font:normal 400 15px var(--sans);color:var(--sub)}.svc:after{content:"\203A";font:300 26px var(--sans);color:#b4ab9d}
 .back{border:0;background:none;color:var(--ink);padding:0;margin-bottom:28px;font:400 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;min-height:44px}
 .price{padding:24px 2px}.price div{font:300 48px/1.05 var(--sans);margin-top:6px}.price small{color:var(--sub);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:14px 0 30px}
 .two .group{padding:18px 2px}.two ul{margin:10px 0 0;padding-left:18px;font-size:17px;line-height:1.8}
 
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.opt{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:var(--ink);font:300 16px var(--sans)}
+.opt.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.choice{display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:start;margin-top:8px}
+.choice .or{font:italic 300 24px var(--serif);text-align:center;padding-top:6px;color:var(--sub)}
+.choice h3{margin:0;font:400 19px var(--sans)}.choice p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.pick{width:100%;text-align:left;padding:18px;border:1px solid var(--line);background:none;color:var(--ink)}
+.pick.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.orders .row{font-size:16px}.orders .x{border:0;background:none;color:var(--sub);font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;min-height:44px}
+.place{flex-direction:row;align-items:center}
+.place:after{content:"\203A";font:300 26px var(--sans);color:#b4ab9d}
+.pd .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 26px;font-size:15px;color:var(--sub)}
+.pd .meta b{display:block;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
 @media (orientation:portrait){body{flex-direction:column}
   nav{width:auto;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
   nav .mark,nav .place-tag,nav .cl{display:none}nav button{white-space:nowrap;min-height:44px}nav .sos{margin:0 0 0 8px}
@@ -88,6 +101,7 @@ input::placeholder{color:#a39b8e}
 <nav>
   <div class="mark">RUNWAY</div><div class="cl"></div><div class="place-tag">Sidemen &middot; Bali</div>
   <button data-t="welcome" class="on">Welcome</button>
+  <button data-t="breakfast">Breakfast</button>
   <button data-t="info">House info</button>
   <button data-t="drinks">Drinks &amp; Snacks</button>
   <button data-t="music">Music &amp; TV</button>
@@ -118,11 +132,40 @@ input::placeholder{color:#a39b8e}
     </div>
   </section>
 
+  <section id="breakfast">
+    <div class="eye">Breakfast</div>
+    <h2>Good morning.</h2>
+    <p class="lead">One main and one fresh for each guest, served 7:30 – 9:30 am. Build each plate, then send the order to our team.</p>
+    <div class="gh">I &nbsp; The main &nbsp;·&nbsp; choose one</div>
+    <div class="choice">
+      <button class="pick" data-m="Eggs"><h3>Eggs</h3><p>with pork bacon, chicken sausage, vegetables, toast and avocado</p></button>
+      <div class="or">or</div>
+      <button class="pick" data-m="Pancakes"><h3>Pancakes</h3><p>with honey and maple syrup</p></button>
+    </div>
+    <div class="opts" id="main-opts"></div>
+    <div class="gh">II &nbsp; Something fresh &nbsp;·&nbsp; choose one</div>
+    <div class="choice">
+      <button class="pick" data-f="Fruit platter"><h3>Fruit platter</h3><p>fresh tropical fruits</p></button>
+      <div class="or">or</div>
+      <button class="pick" data-f="Fruit juice"><h3>Fruit juice</h3><p>freshly squeezed</p></button>
+    </div>
+    <div class="opts" id="fresh-opts"></div>
+    <button class="btn sec" id="add-plate" style="width:100%;margin-top:26px">Add this plate</button>
+    <div class="gh">Your order</div>
+    <div class="group orders" id="plates"><div class="row"><span class="k">No plates yet</span></div></div>
+    <div class="gh">Serving time</div>
+    <div class="opts" id="times"></div>
+    <div class="gh">Your name</div>
+    <input id="bwho" placeholder="e.g. Sam">
+    <button class="go" id="send-bf" style="width:100%">Send breakfast order</button>
+    <p class="lead" style="font-size:15px;margin-top:16px">Please let us know of any food allergies.</p>
+  </section>
+
   <section id="info">
     <div class="eye">House info</div>
     <h2>Good to <em>know.</em></h2>
     <div class="group">
-      <div class="row"><span class="k">Check-in</span><span class="v">From 14:00</span></div>
+      <div class="row"><span class="k">Check-in</span><span class="v">From 15:00</span></div>
       <div class="row"><span class="k">Check-out</span><span class="v">By 11:00</span></div>
     </div>
     <div class="gh">House rules</div>
@@ -192,10 +235,13 @@ input::placeholder{color:#a39b8e}
   </section>
 
   <section id="sidemen">
+    <div id="place-list">
     <div class="eye">Sidemen guide</div>
     <h2>The <em>valley.</em></h2>
-    <p class="lead">A quiet valley on the slopes of Mt Agung. Ask the concierge and we will arrange any of these.</p>
+    <p class="lead">A quiet valley below Mt Agung, and the best of East Bali around it. Tap a place for details. The concierge can arrange a driver or guide for any of them.</p>
     <div class="group" id="places"></div>
+    </div>
+    <div id="place-detail" class="pd" style="display:none"></div>
   </section>
 
   <section id="share">
@@ -272,14 +318,41 @@ var SERVICES = [
    price:P,unit:"one way",msg:"Hi, I'd like an airport transfer. Flight number / date / time: "}
 ];
 var PLACES = [
-  ["Sidemen rice terraces","Walk the paths through the valley at sunrise or late afternoon. Views of Mt Agung on clear mornings."],
-  ["Weaving villages","Sidemen is known for hand-woven textiles. Visit a workshop and watch the looms."],
-  ["Tirta Gangga","Royal water garden, about 30 minutes away. Best early to avoid crowds."],
-  ["Besakih temple","Bali's largest temple complex on the slope of Mt Agung. Sarong and modest dress required."],
-  ["Local warungs","Ask the concierge for our favourite family-run places in the valley."]];
+  {n:"Sidemen rice terraces",t:"On your doorstep",
+   d:"Terraced paddies fall away into the Unda valley, with Mt Agung behind on clear mornings. Narrow paths run between the fields, past small shrines and farmers at work.",
+   best:"Sunrise or late afternoon",tips:["Wear shoes you don't mind getting muddy","Ask us for a local guide who knows the paths","Paths can be slippery after rain"]},
+  {n:"Weaving workshops",t:"In Sidemen village",
+   d:"Sidemen is known for hand-woven endek and songket cloth. At workshops such as Pelangi Traditional Weaving on the main street, women work the wooden looms, and you can buy directly from the makers.",
+   best:"Mornings, when the looms are busy",tips:["Pieces take days or weeks to weave","Ask before taking photos"]},
+  {n:"Gembleng Waterfall",t:"About 8 km south of Sidemen",
+   d:"A small waterfall in the jungle with natural pools stepping down the rock. Quiet and local, a good short outing.",
+   best:"Late morning",tips:["Small entrance fee","Bring swimwear and a towel","Steps can be slippery"]},
+  {n:"Tukad Cepung waterfall",t:"About 40 minutes by car",
+   d:"A waterfall inside a narrow rock canyon. On sunny mornings, beams of light fall through the opening in the rock.",
+   best:"Around 9 to 10 am for the light rays",tips:["You will get wet: bring a change of clothes","It gets busy later in the day"]},
+  {n:"Besakih, the Mother Temple",t:"On the slopes of Mt Agung",
+   d:"Bali's largest and holiest temple complex, terraced up the side of the volcano. Dozens of shrines and gates, with views down to the coast.",
+   best:"Early morning, before the crowds",tips:["Sarong and sash required (available at the entrance)","Shoulders covered","Agree on any guide fee before you start"]},
+  {n:"Tirta Gangga",t:"Royal water garden near Amlapura",
+   d:"A former royal water palace of pools, fountains and koi, with stepping stones across the water and terraced gardens around it.",
+   best:"Early morning",tips:["Combine with Taman Ujung on one day","Lahangan Sweet viewpoint is nearby for Mt Agung views"]},
+  {n:"Taman Ujung",t:"Water palace by the sea",
+   d:"A royal water palace built in the early 20th century by the King of Karangasem: wide pools, bridges and pavilions between the hills and the sea.",
+   best:"Morning or late afternoon",tips:["Climb to the pavilion on the west side for the view","Often quieter than Tirta Gangga"]},
+  {n:"Lempuyang, Gates of Heaven",t:"East Bali",
+   d:"The temple with the famous split gate framing Mt Agung. One of Bali's most sacred sites, high on the slopes of Mt Lempuyang.",
+   best:"Before sunrise",tips:["Expect a long queue for the gate photo","Sarong required","Plan a full morning"]},
+  {n:"Klungkung",t:"Old royal town",
+   d:"The former royal capital, with Kerta Gosa, the old hall of justice with painted ceilings, and a busy traditional market.",
+   best:"Morning, when the market is liveliest",tips:["Easy to combine with a coastal lunch"]},
+  {n:"Local warungs",t:"Around the valley",
+   d:"Simple family-run places serving Balinese and Indonesian food. Ask us for our favourites, and we will tell you what to order.",
+   best:"Lunch",tips:["Cash is best","Ask the concierge for directions"]}
+];
 // ======================
 var ICONS={
  welcome:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+ breakfast:'<path d="M4 13h13a3 3 0 010 6H4z"/><path d="M17 14h1.5a2 2 0 010 4H17"/><path d="M8 5c0 2 2 2 2 4M12 5c0 2 2 2 2 4"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
  drinks:'<path d="M6 4h12l-1.5 16h-9z"/><path d="M7 9h10"/>',
  music:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',
@@ -293,7 +366,7 @@ function $(id){return document.getElementById(id)}
 var tabs=document.querySelectorAll("nav button"),secs=document.querySelectorAll("section"),main=document.querySelector("main"),timer;
 tabs.forEach(function(b){b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24">'+ICONS[b.dataset.i||b.dataset.t]+'</svg>')});
 function closeSvc(){$("svc-detail").style.display="none";$("svc-list").style.display="block"}
-function show(id){closeSvc();tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===id&&!b.classList.contains("sos"))});secs.forEach(function(s){s.classList.toggle("on",s.id===id)});main.scrollTop=0}
+function show(id){closeSvc();if(window.closePlace)closePlace();tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===id&&!b.classList.contains("sos"))});secs.forEach(function(s){s.classList.toggle("on",s.id===id)});main.scrollTop=0}
 tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);if(b.classList.contains("sos"))setTimeout(function(){var h=document.querySelectorAll("#info .gh")[1];h&&main.scrollTo(0,h.offsetTop-30)},0)}});
 
 $("ssid").textContent=CONFIG.wifiName;$("pw").textContent=CONFIG.wifiPass;
@@ -326,7 +399,47 @@ $("svcs").onclick=function(e){var b=e.target.closest(".svc");if(!b)return;var s=
   $("svc-list").style.display="none";$("svc-detail").style.display="block";main.scrollTop=0;
   $("svc-back").onclick=function(){closeSvc();main.scrollTop=0};
 };
-$("places").innerHTML=PLACES.map(function(p){return '<div class="row place"><h4>'+p[0]+'</h4><p>'+p[1]+'</p></div>'}).join("");
+$("places").innerHTML=PLACES.map(function(p,i){return '<button class="svc place" data-i="'+i+'"><div><b>'+p.n+'</b><span>'+p.t+'</span></div></button>'}).join("");
+function closePlace(){$("place-detail").style.display="none";$("place-list").style.display="block"}
+$("places").onclick=function(e){var b=e.target.closest(".place");if(!b)return;var p=PLACES[+b.dataset.i];
+  $("place-detail").innerHTML='<button class="back" id="place-back">&lsaquo; Sidemen guide</button><div class="eye">'+p.t+'</div><h2>'+p.n+'</h2><p class="lead">'+p.d+'</p>'+
+    '<div class="meta"><div><b>Best time</b>'+p.best+'</div></div>'+
+    '<div class="group" style="padding:16px 2px"><span class="gh" style="margin:0">Good to know</span><ul style="margin:10px 0 0;padding-left:18px;font-size:17px;line-height:1.8">'+p.tips.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div>'+
+    '<a class="btn" style="margin-top:26px" href="'+wa("concierge","Hi, I'd like to visit "+p.n+". Date / number of people: ")+'">Ask the concierge to arrange</a>';
+  $("place-list").style.display="none";$("place-detail").style.display="block";main.scrollTop=0;
+  $("place-back").onclick=function(){closePlace();main.scrollTop=0};
+};
+
+// ----- Breakfast -----
+var BF={Eggs:["Omelette","Fried","Scrambled","Poached"],Pancakes:["Banana","Pineapple","Plain"],"Fruit juice":["Orange","Watermelon","Pineapple","Papaya"],"Fruit platter":[]};
+var bf={m:null,mo:null,f:null,fo:null,t:null},plates=[];
+function opts(el,list,cur,key){$(el).innerHTML=list.map(function(o){return '<button class="opt'+(o===cur?' on':'')+'" data-k="'+key+'" data-v="'+o+'">'+o+'</button>'}).join("")}
+function bfRender(){
+  document.querySelectorAll("#breakfast .pick").forEach(function(p){p.classList.toggle("on",p.dataset.m?p.dataset.m===bf.m:p.dataset.f===bf.f)});
+  opts("main-opts",bf.m?BF[bf.m]:[],bf.mo,"mo");opts("fresh-opts",bf.f?BF[bf.f]:[],bf.fo,"fo");
+  var times=[];for(var h=7;h<=9;h++)for(var m=0;m<60;m+=15){var tt=h+":"+(m?m:"00");if((h===7&&m<30)||(h===9&&m>30))continue;times.push(tt)}
+  opts("times",times,bf.t,"t");
+  $("plates").innerHTML=plates.length?plates.map(function(p,i){return '<div class="row"><span>'+(i+1)+'. '+p+'</span><button class="x" data-x="'+i+'">Remove</button></div>'}).join(""):'<div class="row"><span class="k">No plates yet</span></div>';
+}
+$("breakfast").addEventListener("click",function(e){
+  var p=e.target.closest(".pick"),o=e.target.closest(".opt"),x=e.target.closest(".x");
+  if(p){if(p.dataset.m){bf.m=p.dataset.m;bf.mo=null}else{bf.f=p.dataset.f;bf.fo=null}bfRender()}
+  else if(o){bf[o.dataset.k]=o.dataset.v;bfRender()}
+  else if(x){plates.splice(+x.dataset.x,1);bfRender()}
+});
+$("add-plate").onclick=function(){
+  if(!bf.m||!bf.mo){alert("Please choose eggs or pancakes, and how you'd like them.");return}
+  if(!bf.f||(bf.f==="Fruit juice"&&!bf.fo)){alert("Please choose the fruit platter or a juice.");return}
+  plates.push((bf.mo==="Omelette"?"Omelette":bf.mo+" "+bf.m.toLowerCase())+" + "+(bf.f==="Fruit juice"?bf.fo+" juice":"Fruit platter"));
+  bf.m=bf.mo=bf.f=bf.fo=null;bfRender();
+};
+$("send-bf").onclick=function(){
+  if(!plates.length){alert("Please add at least one plate.");return}
+  if(!bf.t){alert("Please choose a serving time.");return}
+  var who=$("bwho").value.trim();
+  location.href=wa("staff","Breakfast order"+(who?" ("+who+")":"")+" for "+bf.t+" am:\n"+plates.map(function(p,i){return (i+1)+". "+p}).join("\n"));
+};
+bfRender();
 
 function reset(){clearTimeout(timer);timer=setTimeout(function(){show("welcome")},90000)}
 ["touchstart","click","scroll"].forEach(function(ev){document.addEventListener(ev,reset,{passive:true})});reset();
