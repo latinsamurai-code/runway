@@ -29,7 +29,7 @@ nav button.on{background:var(--ink);color:var(--bg)}nav button.on svg{color:var(
 nav .sos{margin-top:auto;color:var(--sos);border:1px solid currentColor}
 nav .sos svg{color:var(--sos)}
 
-main{flex:1;min-width:0;overflow-y:auto;padding:48px 56px 60px;-webkit-overflow-scrolling:touch}
+main{flex:1;min-width:0;overflow-y:auto;padding:34px 48px 40px;-webkit-overflow-scrolling:touch}
 section{display:none;max-width:760px}section.on{display:block}
 .eye{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sub);margin-bottom:14px}
 h2{font:italic 300 clamp(40px,5vw,58px)/1.05 var(--serif);margin:0 0 16px}
@@ -37,7 +37,7 @@ h2 em{font-style:italic}
 .lead{font-size:18px;line-height:1.6;color:var(--sub);margin:0 0 30px;max-width:560px}
 .gh{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sub);margin:40px 0 6px}
 .group{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:8px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 2px;border-top:1px solid var(--line);font-size:17px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 2px;border-top:1px solid var(--line);font-size:17px}
 .group>.row:first-child{border-top:0}
 .row .k{color:var(--sub)}.row .v{font-weight:400;text-align:right}.big{font:400 26px var(--sans)}.mono{font:400 19px var(--sans);letter-spacing:.04em}.acc{color:var(--sos)}
 
@@ -56,13 +56,13 @@ h2 em{font-style:italic}
 input{-webkit-user-select:text;user-select:text;font:300 18px var(--sans);width:100%;padding:16px 2px;margin:0 0 26px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);outline:0}
 input::placeholder{color:#a39b8e}
 
-.hero{position:relative;overflow:hidden;color:#fff;padding:40px 42px;min-height:380px;margin-bottom:24px;display:flex;flex-direction:column;justify-content:flex-end;background:#2a2620}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,18,15,.72),rgba(20,18,15,.25) 55%,rgba(20,18,15,0) 85%)}
+.hero{position:relative;overflow:hidden;color:#fff;padding:34px 38px;height:clamp(320px,calc(100vh - 330px),640px);margin-bottom:22px;display:flex;flex-direction:column;justify-content:flex-start;background:#2a2620}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,18,15,.5),rgba(20,18,15,.18) 38%,rgba(20,18,15,0) 55%)}
 .hero>*:not(img){position:relative;z-index:2}
 .hero .eye{color:rgba(255,255,255,.85)}.hero h2{color:#fff;margin-bottom:10px}
 .hero p{max-width:460px;margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.85)}
-.wgrid{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-top:26px}
+.wgrid{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
 #qrs{display:flex;gap:18px}#qrs>div{text-align:center}
 #qrs .q{background:#fff;padding:10px;border:1px solid var(--line);display:inline-block;margin-bottom:8px;line-height:0}
 #qrs span{font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sub)}
@@ -119,12 +119,14 @@ input::placeholder{color:#a39b8e}
       <h2>Make yourself at home.</h2>
       <p>Scan a code with your phone, or use this iPad. To return here, press the round button and tap the Runway icon.</p>
     </div>
-    <div class="group">
-      <div class="row"><span class="k">Wi-Fi network</span><span class="v mono" id="ssid"></span></div>
-      <div class="row"><span class="k">Password</span><span class="v mono" id="pw"></span></div>
-    </div>
     <div class="wgrid">
-      <a class="btn" id="wa-concierge" href="#">Chat with the concierge</a>
+      <div>
+        <div class="group">
+          <div class="row"><span class="k">Wi-Fi network</span><span class="v mono" id="ssid"></span></div>
+          <div class="row"><span class="k">Password</span><span class="v mono" id="pw"></span></div>
+        </div>
+        <a class="btn" id="wa-concierge" href="#" style="margin-top:16px">Chat with the concierge</a>
+      </div>
       <div id="qrs">
         <div><div class="q" id="qr-wifi"></div><br><span>Join Wi-Fi</span></div>
         <div><div class="q" id="qr-wa"></div><br><span>Concierge</span></div>
@@ -375,8 +377,8 @@ document.querySelectorAll(".wa").forEach(function(a){a.href=wa(a.dataset.to,a.da
 $("ig").href="https://www.instagram.com/"+CONFIG.instagram+"/";$("ig-t").textContent=CONFIG.igTag;
 $("tt").href="https://www.tiktok.com/@"+CONFIG.tiktok;$("tt-t").textContent=CONFIG.ttTag;
 try{
-  new QRCode($("qr-wifi"),{text:"WIFI:T:WPA;S:"+CONFIG.wifiName+";P:"+CONFIG.wifiPass+";;",width:130,height:130});
-  new QRCode($("qr-wa"),{text:"https://wa.me/"+CONFIG.waConcierge,width:130,height:130});
+  new QRCode($("qr-wifi"),{text:"WIFI:T:WPA;S:"+CONFIG.wifiName+";P:"+CONFIG.wifiPass+";;",width:112,height:112});
+  new QRCode($("qr-wa"),{text:"https://wa.me/"+CONFIG.waConcierge,width:112,height:112});
 }catch(e){document.querySelectorAll("#qrs .q").forEach(function(q){q.textContent="QR unavailable"})}
 
 var qty=MENU.map(function(){return 0});
