@@ -145,7 +145,7 @@ input::placeholder{color:#a39b8e}
       </div>
       <div id="qrs">
         <div><div class="q" id="qr-wifi"></div><br><span>Join Wi-Fi</span></div>
-        <div><div class="q" id="qr-wa"></div><br><span>Concierge</span></div>
+        <div><div class="q" id="qr-wa"></div><br><span>On your phone</span></div>
       </div>
     </div>
   </section>
@@ -243,9 +243,8 @@ input::placeholder{color:#a39b8e}
     <h2>Where to <em>next?</em></h2>
     <p class="lead">Book a ride yourself, or let the concierge arrange a driver.</p>
     <div class="grid">
-      <a class="card" href="grab://open"><i class="chip">G</i><b>Grab</b><span>Cars &amp; motorbike taxis</span></a>
+      <a class="card" href="grab://open?screenType=BOOKING" id="grab-card"><i class="chip">G</i><b>Grab</b><span>Cars &amp; motorbike taxis</span></a>
       <a class="card wa" data-to="concierge" data-msg="Hi, I'd like a car with driver. Date / time / destination: "><i class="chip">C</i><b>Car with driver</b><span>Ask the concierge</span></a>
-      <a class="card wa" data-to="concierge" data-msg="Hi, I'd like to rent a scooter. Dates: "><i class="chip">S</i><b>Scooter rental</b><span>Ask the concierge</span></a>
     </div>
   </section>
 
@@ -293,7 +292,7 @@ var CONFIG = {
   tiktok: "runwaybali",    ttTag: "#runwaybali"
 };
 var P = "IDR 000,000"; // placeholder price, replace later
-var MENU = [["Bintang beer",P],["Fresh coconut",P],["Iced tea",P],["Balinese coffee",P],
+var MENU = [["Mineral water (bottle)",P],["Bintang beer",P],["Fresh coconut",P],["Iced tea",P],["Balinese coffee",P],
   ["Chips &amp; peanuts",P],["Fruit plate",P],["Toast &amp; jam",P]];
 var OR="On request"; // no price set yet
 var SERVICES = [
@@ -403,12 +402,15 @@ tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);if(b.classList.c
 
 $("ssid").textContent=CONFIG.wifiName;$("pw").textContent=CONFIG.wifiPass;
 $("wa-concierge").href=wa("concierge","Hi, I'm staying at Runway. ");
+// Grab: open the app; if it isn't installed, go to the App Store instead of the website
+$("grab-card").onclick=function(e){e.preventDefault();var t=Date.now();location.href="grab://open?screenType=BOOKING";
+  setTimeout(function(){if(!document.hidden&&Date.now()-t<2500)location.href="https://apps.apple.com/app/id647268330"},1500)};
 document.querySelectorAll(".wa").forEach(function(a){a.href=wa(a.dataset.to,a.dataset.msg)});
 $("ig").href="https://www.instagram.com/"+CONFIG.instagram+"/";$("ig-t").textContent=CONFIG.igTag;
 $("tt").href="https://www.tiktok.com/@"+CONFIG.tiktok;$("tt-t").textContent=CONFIG.ttTag;
 try{
   new QRCode($("qr-wifi"),{text:"WIFI:T:WPA;S:"+CONFIG.wifiName+";P:"+CONFIG.wifiPass+";;",width:112,height:112});
-  new QRCode($("qr-wa"),{text:"https://wa.me/"+CONFIG.waConcierge,width:112,height:112});
+  new QRCode($("qr-wa"),{text:"https://latinsamurai.com/runway/",width:112,height:112});
 }catch(e){document.querySelectorAll("#qrs .q").forEach(function(q){q.textContent="QR unavailable"})}
 
 var qty=MENU.map(function(){return 0});
