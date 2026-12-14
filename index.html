@@ -13,16 +13,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
-:root{--bg:#f6f3ee;--card:#fbf9f5;--ink:#1d1b18;--sub:#6f685e;--line:#ddd5c8;--sos:#9b3b2e;
+:root{--bg:#f6f3ee;--card:#fbf9f5;--ink:#1d1b18;--sub:#5c554b;--line:#ddd5c8;--sos:#9b3b2e;
   --serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,-apple-system,"Helvetica Neue",Arial,sans-serif;--mark:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:300 18px/1.55 var(--sans);overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
 body{display:flex;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 
 nav{width:250px;flex:none;border-right:1px solid var(--line);padding:44px 18px 22px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
 .mark{cursor:pointer;padding:0 14px;font:500 22px/1 var(--mark);letter-spacing:.42em;color:var(--ink)}
 .cl{display:none}
-.place-tag{padding:12px 14px 34px;font:400 11px var(--sans);color:var(--sub);letter-spacing:.24em;text-transform:uppercase}
+.place-tag{padding:12px 14px 34px;font:400 13px var(--sans);color:var(--sub);letter-spacing:.24em;text-transform:uppercase}
 nav button{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border:0;background:none;color:var(--ink);font:300 17px var(--sans);text-align:left}
 nav button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;color:var(--sub)}
 nav button.on{background:var(--ink);color:var(--bg)}nav button.on svg{color:var(--bg)}
@@ -31,25 +31,25 @@ nav .sos svg{color:var(--sos)}
 
 main{flex:1;min-width:0;overflow-y:auto;padding:34px 48px 40px;-webkit-overflow-scrolling:touch}
 section{display:none;max-width:760px}section.on{display:block}
-.eye{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sub);margin-bottom:14px}
+.eye{font:400 14px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sub);margin-bottom:14px}
 h2{font:italic 300 clamp(40px,5vw,58px)/1.05 var(--serif);margin:0 0 16px}
 h2 em{font-style:italic}
 .lead{font-size:18px;line-height:1.6;color:var(--sub);margin:0 0 30px;max-width:560px}
-.gh{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sub);margin:40px 0 6px}
+.gh{font:400 14px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sub);margin:40px 0 6px}
 .group{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:8px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 2px;border-top:1px solid var(--line);font-size:17px}
 .group>.row:first-child{border-top:0}
 .row .k{color:var(--sub)}.row .v{font-weight:400;text-align:right}.big{font:400 26px var(--sans)}.mono{font:400 19px var(--sans);letter-spacing:.04em}.acc{color:var(--sos)}
 
-.btn,button.go{display:flex;justify-content:center;align-items:center;min-height:56px;text-decoration:none;font:400 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:0 32px;border:0;background:var(--ink);color:var(--bg)}
+.btn,button.go{display:flex;justify-content:center;align-items:center;min-height:56px;text-decoration:none;font:400 15px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:0 32px;border:0;background:var(--ink);color:var(--bg)}
 .btn.sec{background:none;color:var(--ink);border:1px solid var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{display:block;text-decoration:none;color:var(--ink);padding:26px 24px;background:var(--card);border:1px solid var(--line)}
 .card b{display:block;font:400 19px/1.3 var(--sans);margin:18px 0 2px}
-.card span{font-size:15px;color:var(--sub)}
+.card span{font-size:17px;color:var(--sub)}
 .chip{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);color:var(--ink);font:400 16px var(--sans);font-style:normal}
 
-.item b{display:block;font:400 18px/1.3 var(--sans)}.item small{display:block;color:var(--sub);font-size:14px;margin-top:2px}
+.item b{display:block;font:400 18px/1.3 var(--sans)}.item small{display:block;color:var(--sub);font-size:16px;margin-top:2px}
 .qty{display:flex;align-items:center;border:1px solid var(--line)}
 .qty button{width:52px;height:46px;border:0;background:none;color:var(--ink);font:300 24px var(--sans)}
 .qty span{min-width:26px;text-align:center;font:400 18px var(--sans)}
@@ -66,32 +66,33 @@ input::placeholder{color:#a39b8e}
 .wgrid{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
 #qrs{display:flex;gap:18px}#qrs>div{text-align:center}
 #qrs .q{background:#fff;padding:10px;border:1px solid var(--line);display:inline-block;margin-bottom:8px;line-height:0}
-#qrs span{font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sub)}
+#qrs span{font:400 15px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
 
 .place{flex-direction:column;align-items:flex-start;gap:4px}
 .place h4{margin:0;font:400 19px/1.3 var(--sans)}.place p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}
 .svc{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:22px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink)}
 .group>.svc:first-child{border-top:0}
-.svc div{flex:1}.svc b{display:block;font:400 19px/1.3 var(--sans)}.svc span{font-size:15px;color:var(--sub)}
-.svc em{font:normal 400 15px var(--sans);color:var(--sub)}.svc:after{content:"\203A";font:300 26px var(--sans);color:#b4ab9d}
-.back{border:0;background:none;color:var(--ink);padding:0;margin-bottom:28px;font:400 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;min-height:44px}
-.price{padding:24px 2px}.price div{font:400 22px/1.2 var(--sans);margin-top:4px}.price small{color:var(--sub);font-size:15px}
+.svc div{flex:1}.svc b{display:block;font:400 19px/1.3 var(--sans)}.svc span{font-size:17px;color:var(--sub)}
+.svc em{font:normal 400 17px var(--sans);color:var(--sub)}.svc:after{content:"\203A";font:300 26px var(--sans);color:#b4ab9d}
+.back{border:0;background:none;color:var(--ink);padding:0;margin-bottom:28px;font:400 14px var(--sans);letter-spacing:.22em;text-transform:uppercase;min-height:44px}
+.price{padding:24px 2px}.price div{font:400 22px/1.2 var(--sans);margin-top:4px}.price small{color:var(--sub);font-size:17px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:14px 0 30px}
 .two .group{padding:18px 2px}.two ul{margin:10px 0 0;padding-left:18px;font-size:17px;line-height:1.8}
 
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.opt{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:var(--ink);font:300 16px var(--sans)}
+.opt{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:var(--ink);font:400 17px var(--sans)}
 .opt.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .choice{display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:start;margin-top:8px}
+.pick h3,#float-bf h3{margin:0;font:400 19px var(--sans)}.pick p,#float-bf p{margin:6px 0 0;font:300 16px/1.35 var(--sans);color:var(--sub)}#float-bf{text-align:left;width:100%}
 .choice .or{font:italic 300 24px var(--serif);text-align:center;padding-top:6px;color:var(--sub)}
-.choice h3{margin:0;font:400 19px var(--sans)}.choice p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.choice h3{margin:0;font:400 19px var(--sans)}.choice p{margin:6px 0 0;font-size:16px;line-height:1.35;color:var(--sub)}
 .pick{width:100%;text-align:left;padding:18px;border:1px solid var(--line);background:none;color:var(--ink)}
 .pick.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.orders .row{font-size:16px}.orders .x{border:0;background:none;color:var(--sub);font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;min-height:44px}
+.orders .row{font-size:17px}.orders .x{border:0;background:none;color:var(--sub);font:400 14px var(--sans);letter-spacing:.2em;text-transform:uppercase;min-height:44px}
 .place{flex-direction:row;align-items:center}
 .place:after{content:"\203A";font:300 26px var(--sans);color:#b4ab9d}
-.pd .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 26px;font-size:15px;color:var(--sub)}
-.pd .meta b{display:block;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.pd .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 26px;font-size:17px;color:var(--sub)}
+.pd .meta b{display:block;font:400 13px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 44px}
 @media (orientation:landscape){
   section{max-width:1040px}
@@ -106,7 +107,7 @@ input::placeholder{color:#a39b8e}
   #welcome .wgrid{max-width:1040px}
   .orders .row{padding:4px 2px}.orders .x{min-height:36px}
   #times .opt{padding:0 12px}
-  .two{margin:8px 0 20px}.two ul{line-height:1.55;font-size:16px}.price{padding:16px 2px}
+  .two{margin:8px 0 20px}.two ul{line-height:1.55;font-size:17px}.price{padding:16px 2px}
 }
 @media (orientation:portrait){body{flex-direction:column}
   nav{width:auto;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
@@ -175,11 +176,11 @@ input::placeholder{color:#a39b8e}
     <div class="group orders" id="plates"><div class="row"><span class="k">No plates yet</span></div></div>
     <div class="gh">Serving time</div>
     <div class="opts" id="times"></div>
-    <button class="pick" id="float-bf" style="margin-top:12px;padding:10px 14px"><h3>Serve it floating in the pool</h3><p>Floating tray and flowers, IDR 350,000</p></button>
+    <button class="pick" id="float-bf" style="margin-top:12px;padding:14px 16px"><h3>Serve it floating in the pool</h3><p>Floating tray and flowers, IDR 350,000</p></button>
     <div class="gh">Your name</div>
     <input id="bwho" placeholder="e.g. Sam">
     <button class="go" id="send-bf" style="width:100%">Send breakfast order</button>
-    <p class="lead" style="font-size:15px;margin:8px 0 0">Please let us know of any food allergies.</p>
+    <p class="lead" style="font-size:17px;margin:8px 0 0">Please let us know of any food allergies.</p>
     </div></div>
   </section>
 
@@ -207,7 +208,7 @@ input::placeholder{color:#a39b8e}
       <div class="row"><span class="k">Police</span><span class="v big acc">110</span></div>
       <div class="row"><span class="k">Ambulance</span><span class="v big acc">118</span></div>
     </div>
-    <a class="btn wa" data-to="concierge" data-msg="URGENT at Runway: " style="margin-top:14px">Message the villa manager now</a>
+    <a class="btn wa" data-to="concierge" data-msg="URGENT at Runway: " style="margin-top:14px">Message the villa manager</a>
     <div class="gh">Nearby hospitals</div>
     <div class="group">
       <div class="row"><span class="k">RSUD Klungkung, Semarapura</span><span class="v">about 30 min</span></div>
