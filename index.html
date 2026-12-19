@@ -113,6 +113,39 @@ input::placeholder{color:#a39b8e}
   nav{width:auto;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
   nav .mark,nav .place-tag,nav .cl{display:none}nav button{white-space:nowrap;min-height:44px}nav .sos{margin:0 0 0 8px}
   main{padding:30px 24px 40px}#welcome .hero{margin:-30px -24px 22px;padding:30px 24px;height:clamp(300px,calc(100vh - 480px),900px)}h2{font-size:44px}.two,.wgrid{grid-template-columns:1fr}.hero{padding:30px}}
+
+/* Food & drinks */
+#drinks h2{margin-bottom:12px}
+.src{display:flex;gap:0;border:1px solid var(--ink);margin:0 0 10px}
+.src button{flex:1;min-height:50px;border:0;border-left:1px solid var(--ink);background:none;color:var(--ink);font:400 16px var(--sans);letter-spacing:.06em}
+.src button:first-child{border-left:0}.src button.on{background:var(--ink);color:var(--bg)}
+.srcnote{font-size:15px;color:var(--sub);margin:0 0 12px;min-height:22px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.cats button{min-height:38px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--ink);font:400 15px var(--sans)}
+.cats button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.cats .fd{border:0;padding:0 6px 0 0;color:var(--sub);font:400 13px var(--sans);letter-spacing:.22em;text-transform:uppercase;min-height:38px;display:flex;align-items:center}
+.cats .fd.on{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+#fmenu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;border-top:1px solid var(--ink)}
+.fi{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);min-height:55px}
+.fi .t{flex:1;min-width:0}.fi b{display:block;font:400 17px/1.25 var(--sans)}
+.fi small{display:block;font:300 14px/1.3 var(--sans);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi .pr{font:400 15px var(--sans);white-space:nowrap;color:var(--ink)}
+.fi .qty button{width:42px;height:40px;font-size:22px}.fi .qty span{min-width:22px;font-size:17px}
+.cart{display:flex;align-items:center;gap:20px;margin-top:14px}
+.cart .sum{flex:1;font-size:17px}.cart .sum small{display:block;font-size:14px;color:var(--sub)}
+.cart .go{min-width:300px}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(20,18,15,.45);display:none;align-items:center;justify-content:center}
+.sheet.on{display:flex}
+.sheet .box{background:var(--bg);width:min(720px,92vw);max-height:90vh;overflow:auto;padding:30px 34px}
+.sheet h3{font:italic 300 34px/1.1 var(--serif);margin:0 0 6px}
+.sheet .ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.sheet .ops button{min-height:54px;text-align:left;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font:400 17px var(--sans);display:flex;justify-content:space-between;align-items:center}
+.sheet .x2{border:0;background:none;color:var(--sub);font:400 14px var(--sans);letter-spacing:.2em;text-transform:uppercase;min-height:44px;margin-top:8px}
+.clist{border-top:1px solid var(--ink);margin:14px 0 6px}
+.clist .row{padding:8px 2px;font-size:16px}.clist .hd{font:400 13px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sub);padding:12px 2px 4px}
+.clist .qty button{width:38px;height:36px;font-size:20px}
+.sheet input,.sheet textarea{margin-bottom:14px;padding:12px 2px}
+.sheet textarea{-webkit-user-select:text;user-select:text;font:300 17px var(--sans);width:100%;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);outline:0;resize:none;height:52px}
 </style>
 </head>
 <body>
@@ -121,7 +154,7 @@ input::placeholder{color:#a39b8e}
   <button data-t="welcome" class="on">Welcome</button>
   <button data-t="breakfast">Breakfast</button>
   <button data-t="info">House info</button>
-  <button data-t="drinks">Drinks &amp; Snacks</button>
+  <button data-t="drinks">Food &amp; Drinks</button>
   <button data-t="music">Music &amp; TV</button>
   <button data-t="go">Getting around</button>
   <button data-t="extras">Experiences</button>
@@ -220,14 +253,16 @@ input::placeholder{color:#a39b8e}
   </section>
 
   <section id="drinks">
-    <div class="eye">Drinks &amp; Snacks</div>
+    <div class="eye">Food &amp; Drinks</div>
     <h2>Order to the <em>villa.</em></h2>
-    <p class="lead">Choose what you like and send. Our staff will bring it over.</p>
-    <div class="group" id="menu"></div>
-    <div class="gh">Your name / where you are</div>
-    <input id="who" placeholder="e.g. Sam, by the pool">
-    <button class="go" id="send-order" style="width:100%">Send order to staff</button>
+    <div class="src" id="src"></div>
+    <p class="srcnote" id="srcnote"></p>
+    <div class="cats" id="cats"></div>
+    <div id="fmenu"></div>
+    <div class="cart"><div class="sum" id="csum">Nothing chosen yet<small>Tap + to add</small></div><button class="go" id="review">Review &amp; send</button></div>
   </section>
+  <div class="sheet" id="optsheet"><div class="box" id="optbox"></div></div>
+  <div class="sheet" id="cartsheet"><div class="box" id="cartbox"></div></div>
 
   <section id="music">
     <div class="eye">Music &amp; TV</div>
@@ -293,8 +328,37 @@ var CONFIG = {
   tiktok: "runwaybali",    ttTag: "#runwaybali"
 };
 var P = "IDR 000,000"; // placeholder price, replace later
-var MENU = [["Mineral water (bottle)",P],["Bintang beer",P],["Fresh coconut",P],["Iced tea",P],["Balinese coffee",P],
-  ["Chips &amp; peanuts",P],["Fruit plate",P],["Toast &amp; jam",P]];
+// Food & drinks. Prices in thousands of rupiah (45 = IDR 45,000). null = price to come / ask staff.
+// An item: [name, description, price, options]. Options: ["A","B"] (same price) or [["A",100],["B",120]].
+var PROT=["Chicken","Pork","Vegetarian"], HOTICE=["Hot","Iced"], BREAD=["Toast","Ciabatta","Mini sourdough"], PASTA=["Spaghetti","Fettuccine"];
+var MEX=[["Chicken",100],["Carne asada",125],["Carnitas",120],["Chilli con carne",110],["Prawn",110],["Fish",110],["Jackfruit",95],["Seasonal vegetables",95]];
+var WINE=["Hatten Aga Shiraz","Two Islands Shiraz","Hatten Aga Muscat","Two Islands Chardonnay / Sauvignon Blanc"];
+var SOURCES=[
+ {id:"runway",name:"From Runway",who:"Runway",note:"Prepared by our team at the villa.",cats:[
+  {n:"Drinks & snacks",i:[["Mineral water (bottle)","",null],["Bintang beer","",null],["Fresh coconut","",null],["Iced tea","",null],["Balinese coffee","",null],["Chips & peanuts","",null],["Fruit plate","",null],["Toast & jam","",null]]}]},
+ {id:"warung",name:"Local warung",who:"Warung D\u2019Umbung",note:"Warung D\u2019Umbung \u00b7 Balinese home cooking from the village \u00b7 Delivery IDR 20,000",fee:20,cats:[
+  {n:"Main course",i:[["Fried rice","Indonesian style",45,PROT],["Fried noodle","Homemade spices",45,PROT],["Soup noodle","Indonesian flavour soup",40,PROT],["Chicken satay","With peanut sauce",40],["Capcay","Vegetable soup",40,["Chicken","Pork"]],["Ayam sayur","Fried chicken, choy sum soup",45],["Fuyung hay","Local omelette with vegetables",40,PROT],["Balinese fried chicken","With rice and spicy sauce",45]]},
+  {n:"Small plates & drinks",i:[["Fried tempe / tofu","With Balinese spicy sauce",20,["Tempe","Tofu"]],["Pisang goreng","Fried banana",15],["Balinese coffee","",7],["Tea","",7,HOTICE],["Orange","",10,HOTICE],["Soda / beer","Ask our staff",null]]}]},
+ {id:"fluffy",name:"Fluffy.C",who:"Fluffy.C \u00b7 Biji Valley",note:"Fluffy.C \u00b7 Biji Valley, Muncan \u00b7 Prices + 11% tax and 5% service \u00b7 Delivery charged at cost",tax:0.16,cats:[
+  {g:"Food",n:"To start",i:[["Tuna tostada","Charred tuna, salsas, avocado",90],["Jalape\u00f1o popper","Cream cheese, feta, sour cream",75],["Quesadilla","Mixed cheese, pico de gallo",55],["Taco, 1 piece","Choose your filling",35,["Chicken","Beef","Prawn","Fish","Jackfruit"]],["Tacos, 4 pieces","Choose your filling",120,["Chicken","Beef","Prawn","Fish","Jackfruit"]],["Calamari alla romana","Chipotle mayo",90],["Garlic bread","Toasted baguette",45],["Arancini","Mozzarella risotto balls",75],["Bruschetta","Tomato, garlic, basil",60],["Grilled halloumi","Seasonal vegetables",95]]},
+  {g:"Food",n:"Chips & dips",i:[["Guacamole","Corn chips, pico de gallo",75],["Grilled pineapple salsa","Corn chips, jalape\u00f1o, lime",75],["Trio salsa","Three salsas, corn chips",75],["Mexican street corn","Corn chips, feta, lime",80],["Spicy mango salsa","Corn chips, bell pepper",80],["Caramelized bacon dip","Homemade potato chips",80],["Cashew dip","Black garlic chili oil",80]]},
+  {g:"Food",n:"Salads",i:[["Charred tuna quinoa","Avocado, rucola",120],["Halloumi rucola","Orange, basil pesto",85],["Caesar salad","Romaine, parmesan, crouton",85,["Chicken","Prawn"]],["Beetroot salad","Kale, feta, avocado",80],["Grilled tofu salad","Cashew puree, greens",80],["Parmesan kale salad","Cherry tomato, avocado",85],["Honey lemon salad","Quinoa, orange",80],["Summer salad","Apple, beetroot, pesto",80]]},
+  {g:"Food",n:"Soups & sides",i:[["Seafood chowder","Prawn, squid, mussel, tuna",95],["Chilpachole","Seafood in tomato coriander broth",95],["Pumpkin soup","Creamy pumpkin",80],["Minestrone","Tomato, pasta, red bean",80],["Honey butter corn","",60],["Grilled cheese","",75],["Onion rings","",50],["French fries","",45]]},
+  {g:"Food",n:"Sandwiches",i:[["Minute steak sandwich","Caramelized onion, dill",135,BREAD],["Grilled chicken sandwich","Avocado, cheese",100,BREAD],["Carnitas torta","Pulled pork, avocado",120,BREAD],["Mediterranean sandwich","Eggplant, zucchini, feta",95,BREAD],["D.A. burger","Beef, bacon, egg, cheese",135]]},
+  {g:"Food",n:"Pasta & risotto",i:[["Bolognese","Parmesan, basil",115,PASTA],["Marinara","Seafood, tomato",120,PASTA],["Carbonara","Cream, pork bacon",110,PASTA],["Vongole","Clams, white wine",125,PASTA],["Mussels in garlic wine","With bread",125],["Risotto pescatora","Seafood, tomato",130],["Risotto pollo e funghi","Chicken, mushroom",125],["Risotto alla zucca","Pumpkin, parmesan",115],["Sweet potato gnocchi","Garlic basil cream",110]]},
+  {g:"Food",n:"Pizza",i:[["Margherita","Mozzarella, basil",110],["Carnitas pizza","Pulled pork, jalape\u00f1o",135],["Pepperoni","Beef pepperoni, basil",135,["Tomato sauce","Pesto sauce"]],["Frutti di mare","Seafood, rucola",145],["Chilli con carne pizza","Jalape\u00f1o, red onion",135]]},
+  {g:"Food",n:"Mexican",i:[["Nachos","Guacamole, queso, salsas",95,MEX],["Burrito","Rice, black bean, guacamole",95,MEX],["Mexican bowl","Rice, corn, guacamole",95,MEX],["Enchiladas","Tortilla casserole, queso",95,MEX],["Fajitas","Tortilla, rice, guacamole",95,[["Carne asada",135],["Chicken",120],["Seasonal vegetables",95]]]]},
+  {g:"Food",n:"Chef\u2019s plates",i:[["Beef & pancetta roll","Tenderloin, mash, asparagus",235],["Grilled salmon, gratin","Potato gratin, saffron sauce",270],["Grilled salmon, sweet potato","Fennel puree sauce",265],["Grilled salmon, pasta","Lemon saffron cream",265],["Carne asada","Tenderloin, chimichurri",175],["Stuffed calamari","Rice, tomato sauce",135],["Chicken involtini","Mozzarella, sweet potato",135]]},
+  {g:"Food",n:"Desserts",i:[["Mango semifreddo","",65],["Tiramisu","",65],["Strawberry lemon pannacotta","",60],["Coconut pannacotta","",60],["Coconut ice cream","Palm sugar",55],["Apple cinnamon empanadas","",65],["Churros","Chocolate sauce",55],["Caramel flan","",60]]},
+  {g:"Drinks",n:"Smoothie bowls",i:[["Triple berry","Berries, spinach, granola",75],["Strawberry delight","Coconut milk, mango",75],["Greenology","Avocado, kale, mango",75],["The hummingbird","Mango, dragon fruit, dates",75],["The powerpuff","Banana, peanut butter, cacao",75],["Rise and shine","Spirulina, mango, dates",75],["Tropical summer","Dragon fruit, coconut",75],["Sunrise","Sweet potato yogurt",75],["The beet\u2019les","Beetroot yogurt, mango",75]]},
+  {g:"Drinks",n:"Juice & smoothies",i:[["Fresh juice","",45,["Orange","Mango","Strawberry","Banana","Pineapple","Guava","Soursop","Dragon fruit","Avocado","Watermelon","Mixed"]],["Dragon berry smoothie","Strawberry, lychee, dates",55],["Tropical smoothie","Pineapple, coconut cream",55],["Mango smoothie","Yogurt, milk",55],["Strawberry smoothie","Yogurt, milk",55],["Banana smoothie","Yogurt, milk",55],["PB berry smoothie","Peanut butter, strawberry",55],["Activate","Pressed: orange, carrot, turmeric",55],["Cheerful","Pressed: mango, pineapple, lime",55],["Basify","Pressed: cucumber, apple, greens",55],["Slake","Pressed: watermelon, mint, ginger",55],["Detox","Pressed: carrot, beetroot, apple",55]]},
+  {g:"Drinks",n:"Coffee & tea",i:[["Cappuccino","",40,HOTICE],["Latte","",40,HOTICE],["Flat white","",40,HOTICE],["Macchiato","",40,HOTICE],["Mocha","",40,HOTICE],["Chocolate","",40,HOTICE],["Espresso","",25],["Double espresso","",30],["Long black","",35,HOTICE],["Hot tea","",28,["Earl grey","Black","Fruit","Ginger","Peppermint","Chamomile"]],["Iced tea / milk tea","",28,["Iced tea","Milk tea"]],["Iced lemon tea","",28]]},
+  {g:"Drinks",n:"Soft drinks",i:[["Coca-Cola","",25],["Coca-Cola Zero","",25],["Sprite","",25],["Ginger ale","",25],["Tonic water","",25],["Soda water","",20],["Mineral water","",15]]},
+  {g:"Drinks",n:"Mocktails",i:[["Virgin mojito","",40],["Fresh n\u2019 fruity","Watermelon, lime",40],["Moscow mule (virgin)","Ginger, lime",40],["The bay breeze","Cranberry, pineapple",40],["Feel the berry","Strawberry, mint",45],["Virgin colada","Pineapple, coconut",45],["Purple gum","Grape, lemon, mint",45],["Dragon fruit punch","",45],["Mango tango","Frozen",65],["Flamingo","Frozen: guava, orange",60],["Green Biji Valley","Frozen: lemon, mint",55],["Fluffy.C","Frozen: soursop, coconut",60],["Dragon slushi","Frozen: dragon fruit, mango",60],["Sweet & bitter","Frozen: banana, chocolate",60]]},
+  {g:"Drinks",n:"Cocktails",i:[["Inspiring sangria","Red wine, strawberry",130],["Sun shiny day","White wine, mango, basil",130],["Mango mint margarita","Frozen",115],["Cozy coconut","Tequila, coconut",115],["Mango pineapple rum punch","",135],["Pi\u00f1a colada","",110],["Mojito","",100],["Classic margarita","",100],["Cosmopolitan","",100],["Espresso martini","",120],["Negroni","",150],["Mai tai","",150],["Americano","Campari, vermouth, soda",150],["Long Island iced tea","",110]]},
+  {g:"Drinks",n:"Beer & wine",i:[["Bintang, small","",40],["Bintang, large","",75],["San Miguel","",55],["San Miguel Light","",55],["Wine, glass","",100,WINE],["Hatten Aga, bottle","",400,["Shiraz","Muscat"]],["Two Islands, bottle","",420,["Shiraz","Chardonnay / Sauvignon Blanc"]]]}
+ ]}
+];
 var OR="On request"; // no price set yet
 var SERVICES = [
   {n:"Floating breakfast",tag:"Your breakfast, served in the pool",
@@ -414,15 +478,68 @@ try{
   new QRCode($("qr-wa"),{text:"https://latinsamurai.com/runway/",width:112,height:112});
 }catch(e){document.querySelectorAll("#qrs .q").forEach(function(q){q.textContent="QR unavailable"})}
 
-var qty=MENU.map(function(){return 0});
-$("menu").innerHTML=MENU.map(function(m,i){return '<div class="row item"><div><b>'+m[0]+'</b><small>'+m[1]+'</small></div><div class="qty"><button data-i="'+i+'" data-d="-1">&minus;</button><span id="q'+i+'">0</span><button data-i="'+i+'" data-d="1">+</button></div></div>'}).join("");
-$("menu").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i;qty[i]=Math.max(0,qty[i]+ +b.dataset.d);$("q"+i).textContent=qty[i]};
-$("send-order").onclick=function(){
-  var lines=MENU.map(function(m,i){return qty[i]?qty[i]+" x "+m[0].replace(/&amp;/g,"&"):""}).filter(Boolean);
-  if(!lines.length){alert("Please choose at least one item.");return}
-  var who=$("who").value.trim();
-  location.href=wa("staff","Drinks & Snacks order"+(who?" ("+who+")":"")+":\n"+lines.join("\n"));
-};
+// ---- Food & drinks ordering ----
+(function(){
+  var cur=0, curCat=0, grp="Food", cart=[]; // cart: {s,c,i,o,q}
+  function src(){return SOURCES[cur]}
+  function k(n){return n==null?"\u2014":"IDR "+(n*1000).toLocaleString("en-US")}
+  function item(si,ci,ii){return SOURCES[si].cats[ci].i[ii]}
+  function optPrice(it,o){if(o==null)return it[2];var op=it[3][o];return Array.isArray(op)?op[1]:it[2]}
+  function optName(it,o){if(o==null)return "";var op=it[3][o];return Array.isArray(op)?op[0]:op}
+  function fromP(it){if(it[3]&&Array.isArray(it[3][0])){return "from "+k(Math.min.apply(null,it[3].map(function(x){return x[1]})))}return k(it[2])}
+  function count(si,ci,ii){return cart.filter(function(l){return l.s===si&&l.c===ci&&l.i===ii}).reduce(function(a,l){return a+l.q},0)}
+  function add(si,ci,ii,o,d){var l=cart.filter(function(l){return l.s===si&&l.c===ci&&l.i===ii&&l.o===o})[0];
+    if(!l){if(d<0)return;l={s:si,c:ci,i:ii,o:o,q:0};cart.push(l)}l.q+=d;cart=cart.filter(function(l){return l.q>0});draw()}
+  function visCats(){var S=src();return S.cats.map(function(c,j){return j}).filter(function(j){return !S.cats[j].g||S.cats[j].g===grp})}
+  function draw(){
+    var S=src();
+    $("src").innerHTML=SOURCES.map(function(x,j){return '<button data-j="'+j+'"'+(j===cur?' class="on"':'')+'>'+x.name+'</button>'}).join("");
+    $("srcnote").textContent=S.note;
+    var vc=visCats(); if(vc.indexOf(curCat)<0)curCat=vc[0];
+    var h="";
+    if(S.cats[0].g){h+=["Food","Drinks"].map(function(g){return '<button class="fd'+(g===grp?' on':'')+'" data-g="'+g+'">'+g+'</button>'}).join("")}
+    if(S.cats.length>1)h+=vc.map(function(j){return '<button data-c="'+j+'"'+(j===curCat?' class="on"':'')+'>'+S.cats[j].n+'</button>'}).join("");
+    $("cats").innerHTML=h;
+    $("fmenu").innerHTML=S.cats[curCat].i.map(function(it,ii){var n=count(cur,curCat,ii);
+      return '<div class="fi"><div class="t"><b>'+it[0]+'</b>'+(it[1]||it[3]?'<small>'+(it[1]||(it[3]?"Choose an option":""))+'</small>':'')+'</div><span class="pr">'+fromP(it)+'</span><div class="qty"><button data-i="'+ii+'" data-d="-1">&minus;</button><span>'+n+'</span><button data-i="'+ii+'" data-d="1">+</button></div></div>'}).join("");
+    var n=cart.reduce(function(a,l){return a+l.q},0);
+    $("csum").innerHTML=n?n+" item"+(n>1?"s":"")+" \u00b7 "+k(total().sub)+"<small>Plus any tax and delivery \u00b7 settled at check-out</small>":"Nothing chosen yet<small>Tap + to add</small>";
+  }
+  function total(){var sub=0,un=0;cart.forEach(function(l){var p=optPrice(item(l.s,l.c,l.i),l.o);if(p==null)un++;else sub+=p*l.q});return {sub:sub,un:un}}
+  $("src").onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=+b.dataset.j;curCat=0;grp="Food";draw()};
+  $("cats").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.g){grp=b.dataset.g;curCat=-1}else curCat=+b.dataset.c;draw()};
+  $("fmenu").onclick=function(e){var b=e.target.closest("button");if(!b)return;var ii=+b.dataset.i,d=+b.dataset.d,it=src().cats[curCat].i[ii];
+    if(!it[3]){add(cur,curCat,ii,null,d);return}
+    if(d<0){var ls=cart.filter(function(l){return l.s===cur&&l.c===curCat&&l.i===ii});if(ls.length)add(cur,curCat,ii,ls[ls.length-1].o,-1);return}
+    $("optbox").innerHTML='<div class="eye">'+src().who+'</div><h3>'+it[0]+'</h3><div class="ops">'+it[3].map(function(op,o){var p=Array.isArray(op)?op[1]:it[2];return '<button data-o="'+o+'"><span>'+(Array.isArray(op)?op[0]:op)+'</span><span>'+k(p)+'</span></button>'}).join("")+'</div><button class="x2" data-x="1">Cancel</button>';
+    $("optsheet").dataset.ii=ii;$("optsheet").classList.add("on")};
+  $("optsheet").onclick=function(e){var b=e.target.closest("button");if(e.target===this||(b&&b.dataset.x)){this.classList.remove("on");return}
+    if(b&&b.dataset.o!=null){add(cur,curCat,+this.dataset.ii,+b.dataset.o,1);this.classList.remove("on")}};
+  function lineName(l){var it=item(l.s,l.c,l.i),o=optName(it,l.o);return it[0]+(o?" \u2014 "+o:"")}
+  function drawCart(){
+    var h='<div class="eye">Your order</div><h3>Review &amp; send</h3><div class="clist">';
+    SOURCES.forEach(function(S,si){var ls=cart.filter(function(l){return l.s===si});if(!ls.length)return;
+      h+='<div class="hd">'+S.who+'</div>'+ls.map(function(l){var j=cart.indexOf(l),p=optPrice(item(l.s,l.c,l.i),l.o);
+        return '<div class="row"><span>'+lineName(l)+'</span><span style="display:flex;align-items:center;gap:14px"><span>'+(p==null?"\u2014":k(p*l.q))+'</span><span class="qty"><button data-l="'+j+'" data-d="-1">&minus;</button><span>'+l.q+'</span><button data-l="'+j+'" data-d="1">+</button></span></span></div>'}).join("");
+      if(S.fee)h+='<div class="row"><span class="k">Delivery</span><span class="k">'+k(S.fee)+'</span></div>';
+      if(S.tax)h+='<div class="row"><span class="k">Tax 11% and service 5%</span><span class="k">added by the restaurant</span></div>'});
+    h+='</div><input id="who" placeholder="Your name / where you are, e.g. Sam, by the pool"><textarea id="fnote" placeholder="Notes: spice level, allergies, time"></textarea>';
+    h+='<button class="go" id="send-order" style="width:100%">Send order to staff</button><button class="x2" data-x="1">Keep browsing</button>';
+    $("cartbox").innerHTML=h}
+  $("review").onclick=function(){if(!cart.length){alert("Please choose at least one item.");return}drawCart();$("cartsheet").classList.add("on")};
+  $("cartsheet").onclick=function(e){var b=e.target.closest("button");
+    if(e.target===this||(b&&b.dataset.x)){this.classList.remove("on");draw();return}
+    if(b&&b.dataset.l!=null){var l=cart[+b.dataset.l];var who=$("who").value,nt=$("fnote").value;add(l.s,l.c,l.i,l.o,+b.dataset.d);
+      if(!cart.length){this.classList.remove("on");return}drawCart();$("who").value=who;$("fnote").value=nt;return}
+    if(b&&b.id==="send-order"){
+      var msg="Food & drinks order";var who=$("who").value.trim();if(who)msg+=" ("+who+")";msg+=":";
+      SOURCES.forEach(function(S,si){var ls=cart.filter(function(l){return l.s===si});if(!ls.length)return;
+        msg+="\n\n\u2014 "+S.who+" \u2014\n"+ls.map(function(l){var p=optPrice(item(l.s,l.c,l.i),l.o);return l.q+" x "+lineName(l)+(p!=null?"  ("+k(p*l.q)+")":"")}).join("\n")});
+      var t=total();msg+="\n\nSubtotal: "+k(t.sub)+(t.un?" + items to be priced":"");
+      var nt=$("fnote").value.trim();if(nt)msg+="\nNotes: "+nt;
+      location.href=wa("staff",msg)}};
+  draw();
+})();
 
 $("svcs").innerHTML=SERVICES.map(function(s,i){return '<button class="svc" data-i="'+i+'"><div><b>'+s.n+'</b><span>'+s.tag+'</span></div><em>'+s.price+'</em></button>'}).join("");
 $("svcs").onclick=function(e){var b=e.target.closest(".svc");if(!b)return;var s=SERVICES[+b.dataset.i];
