@@ -175,6 +175,7 @@ input::placeholder{color:#a39b8e}
   .sheet .box{width:100%;max-height:100%;height:100%;padding:26px 20px}.sheet .ops{grid-template-columns:1fr}
   .choice{grid-template-columns:1fr}.choice .or{padding:2px 0;text-align:center}
 }
+.wanote{margin:10px 0 0;font:300 14px/1.4 var(--sans);color:var(--sub)}@media (orientation:landscape){#welcome .wanote{display:none}}
 </style>
 </head>
 <body>
@@ -207,6 +208,7 @@ input::placeholder{color:#a39b8e}
           <div class="row"><span class="k">Password</span><span class="v mono" id="pw"></span></div>
         </div>
         <a class="btn" id="wa-concierge" href="#" style="margin-top:16px">Chat with the concierge</a>
+        <p class="wanote">Orders and requests are sent through WhatsApp. Please make sure the app is installed on your phone.</p>
       </div>
       <div id="qrs">
         <div><div class="q" id="qr-wifi"></div><br><span>Join Wi-Fi</span></div>
@@ -244,6 +246,7 @@ input::placeholder{color:#a39b8e}
     <div class="gh">Your name</div>
     <input id="bwho" placeholder="e.g. Sam">
     <button class="go" id="send-bf" style="width:100%">Send breakfast order</button>
+    <p class="wanote">Sends via WhatsApp.</p>
     <p class="lead" style="font-size:17px;margin:8px 0 0">Please let us know of any food allergies.</p>
     </div></div>
   </section>
@@ -572,7 +575,7 @@ SOURCES=SOURCES.filter(function(x){return !x.hidden});
       if(S.fee)h+='<div class="row"><span class="k">Delivery</span><span class="k">'+k(S.fee)+'</span></div>';
       if(S.tax)h+='<div class="row"><span class="k">Tax 11% and service 5%</span><span class="k">added by the restaurant</span></div>'});
     h+='</div><input id="who" placeholder="Your name / where you are, e.g. Sam, by the pool"><textarea id="fnote" placeholder="Notes: spice level, allergies, time"></textarea>';
-    h+='<button class="go" id="send-order" style="width:100%">Send order to staff</button><button class="x2" data-x="1">Keep browsing</button>';
+    h+='<button class="go" id="send-order" style="width:100%">Send order to staff</button><p class="wanote">Sends via WhatsApp.</p><button class="x2" data-x="1">Keep browsing</button>';
     $("cartbox").innerHTML=h}
   $("review").onclick=function(){if(!cart.length){alert("Please choose at least one item.");return}drawCart();$("cartsheet").classList.add("on")};
   $("cartsheet").onclick=function(e){var b=e.target.closest("button");
