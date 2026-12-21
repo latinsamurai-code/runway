@@ -162,6 +162,7 @@ input::placeholder{color:#a39b8e}
   .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}
   .tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:112px;padding:16px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
   .tiles svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;color:var(--ink)}
+  .tiles button:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
   .tiles b{font:400 18px/1.2 var(--sans)}.tiles small{font:300 14px/1.3 var(--sans);color:var(--sub);margin-top:-4px}
   h2{font-size:40px}
   .lead{font-size:17px;margin-bottom:22px}
@@ -184,7 +185,7 @@ input::placeholder{color:#a39b8e}
   <button data-t="breakfast">Breakfast</button>
   <button data-t="info">House info</button>
   <button data-t="drinks">Food &amp; Drinks</button>
-  <button data-t="music">Music &amp; TV</button>
+  <!-- <button data-t="music">Music &amp; TV</button>  hidden until a Bluetooth speaker is ready -->
   <button data-t="go">Getting around</button>
   <button data-t="extras">Experiences</button>
   <button data-t="sidemen">Sidemen guide</button>
