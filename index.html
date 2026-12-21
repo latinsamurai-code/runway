@@ -166,7 +166,7 @@ input::placeholder{color:#a39b8e}
   h2{font-size:40px}
   .lead{font-size:17px;margin-bottom:22px}
   #fmenu{grid-template-columns:1fr}
-  .fi{flex-wrap:wrap;padding:10px 0}.fi .t{flex:1 1 100%}.fi .pr{flex:1}
+  .fi{flex-wrap:wrap;padding:10px 0}.fi .t{flex:1 1 100%}.fi .pr{flex:1}.fi:not(:has(small)){flex-wrap:nowrap}.fi:not(:has(small)) .t{flex:1 1 auto}.fi:not(:has(small)) .pr{flex:none}
   .src button{font-size:15px;letter-spacing:.02em;min-height:48px;padding:0 6px}
   .cats{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px}.cats button{flex:none}
   .cart{position:sticky;bottom:-60px;background:var(--bg);padding:12px 0 calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--line);margin-bottom:-60px}
@@ -366,10 +366,10 @@ var WINE=["Hatten Aga Shiraz","Two Islands Shiraz","Hatten Aga Muscat","Two Isla
 var SOURCES=[
  {id:"runway",name:"From Runway",who:"Runway",note:"Prepared by our team at the villa.",cats:[
   {n:"Drinks & snacks",i:[["Mineral water (bottle)","",null],["Bintang beer","",null],["Fresh coconut","",null],["Iced tea","",null],["Balinese coffee","",null],["Chips & peanuts","",null],["Fruit plate","",null],["Toast & jam","",null]]}]},
- {id:"warung",name:"Local warung",who:"Warung D\u2019Umbung",note:"Warung D\u2019Umbung \u00b7 Balinese home cooking from the village \u00b7 Delivery IDR 20,000",fee:20,cats:[
+ {id:"warung",hidden:true,name:"Local warung",who:"Warung D\u2019Umbung",note:"Warung D\u2019Umbung \u00b7 Balinese home cooking from the village \u00b7 Delivery IDR 20,000",fee:20,cats:[
   {n:"Main course",i:[["Fried rice","Indonesian style",45,PROT],["Fried noodle","Homemade spices",45,PROT],["Soup noodle","Indonesian flavour soup",40,PROT],["Chicken satay","With peanut sauce",40],["Capcay","Vegetable soup",40,["Chicken","Pork"]],["Ayam sayur","Fried chicken, choy sum soup",45],["Fuyung hay","Local omelette with vegetables",40,PROT],["Balinese fried chicken","With rice and spicy sauce",45]]},
   {n:"Small plates & drinks",i:[["Fried tempe / tofu","With Balinese spicy sauce",20,["Tempe","Tofu"]],["Pisang goreng","Fried banana",15],["Balinese coffee","",7],["Tea","",7,HOTICE],["Orange","",10,HOTICE],["Soda / beer","Ask our staff",null]]}]},
- {id:"fluffy",name:"Fluffy.C",who:"Fluffy.C \u00b7 Biji Valley",note:"Fluffy.C \u00b7 Biji Valley, Muncan \u00b7 Prices + 11% tax and 5% service \u00b7 Delivery charged at cost",tax:0.16,cats:[
+ {id:"fluffy",hidden:true,name:"Fluffy.C",who:"Fluffy.C \u00b7 Biji Valley",note:"Fluffy.C \u00b7 Biji Valley, Muncan \u00b7 Prices + 11% tax and 5% service \u00b7 Delivery charged at cost",tax:0.16,cats:[
   {g:"Food",n:"To start",i:[["Tuna tostada","Charred tuna, salsas, avocado",90],["Jalape\u00f1o popper","Cream cheese, feta, sour cream",75],["Quesadilla","Mixed cheese, pico de gallo",55],["Taco, 1 piece","Choose your filling",35,["Chicken","Beef","Prawn","Fish","Jackfruit"]],["Tacos, 4 pieces","Choose your filling",120,["Chicken","Beef","Prawn","Fish","Jackfruit"]],["Calamari alla romana","Chipotle mayo",90],["Garlic bread","Toasted baguette",45],["Arancini","Mozzarella risotto balls",75],["Bruschetta","Tomato, garlic, basil",60],["Grilled halloumi","Seasonal vegetables",95]]},
   {g:"Food",n:"Chips & dips",i:[["Guacamole","Corn chips, pico de gallo",75],["Grilled pineapple salsa","Corn chips, jalape\u00f1o, lime",75],["Trio salsa","Three salsas, corn chips",75],["Mexican street corn","Corn chips, feta, lime",80],["Spicy mango salsa","Corn chips, bell pepper",80],["Caramelized bacon dip","Homemade potato chips",80],["Cashew dip","Black garlic chili oil",80]]},
   {g:"Food",n:"Salads",i:[["Charred tuna quinoa","Avocado, rucola",120],["Halloumi rucola","Orange, basil pesto",85],["Caesar salad","Romaine, parmesan, crouton",85,["Chicken","Prawn"]],["Beetroot salad","Kale, feta, avocado",80],["Grilled tofu salad","Cashew puree, greens",80],["Parmesan kale salad","Cherry tomato, avocado",85],["Honey lemon salad","Quinoa, orange",80],["Summer salad","Apple, beetroot, pesto",80]]},
@@ -523,6 +523,8 @@ try{
 }catch(e){document.querySelectorAll("#qrs .q").forEach(function(q){q.textContent="QR unavailable"})}
 
 // ---- Food & drinks ordering ----
+// To bring a menu back, remove hidden:true from it in SOURCES.
+SOURCES=SOURCES.filter(function(x){return !x.hidden});
 (function(){
   var cur=0, curCat=0, grp="Food", cart=[]; // cart: {s,c,i,o,q}
   function src(){return SOURCES[cur]}
@@ -537,6 +539,7 @@ try{
   function visCats(){var S=src();return S.cats.map(function(c,j){return j}).filter(function(j){return !S.cats[j].g||S.cats[j].g===grp})}
   function draw(){
     var S=src();
+    $("src").style.display=SOURCES.length>1?"":"none";
     $("src").innerHTML=SOURCES.map(function(x,j){return '<button data-j="'+j+'"'+(j===cur?' class="on"':'')+'>'+x.name+'</button>'}).join("");
     $("srcnote").textContent=S.note;
     var vc=visCats(); if(vc.indexOf(curCat)<0)curCat=vc[0];
