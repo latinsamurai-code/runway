@@ -184,7 +184,7 @@ input::placeholder{color:#a39b8e}
   <button data-t="welcome" class="on">Welcome</button>
   <button data-t="breakfast">Breakfast</button>
   <button data-t="info">House info</button>
-  <button data-t="drinks">Food &amp; Drinks</button>
+  <button data-t="drinks">Snacks &amp; Drinks</button>
   <!-- <button data-t="music">Music &amp; TV</button>  hidden until a Bluetooth speaker is ready -->
   <button data-t="go">Getting around</button>
   <button data-t="extras">Experiences</button>
@@ -284,7 +284,7 @@ input::placeholder{color:#a39b8e}
   </section>
 
   <section id="drinks">
-    <div class="eye">Food &amp; Drinks</div>
+    <div class="eye">Snacks &amp; Drinks</div>
     <h2>Order to the <em>villa.</em></h2>
     <div class="src" id="src"></div>
     <p class="srcnote" id="srcnote"></p>
@@ -580,7 +580,7 @@ SOURCES=SOURCES.filter(function(x){return !x.hidden});
     if(b&&b.dataset.l!=null){var l=cart[+b.dataset.l];var who=$("who").value,nt=$("fnote").value;add(l.s,l.c,l.i,l.o,+b.dataset.d);
       if(!cart.length){this.classList.remove("on");return}drawCart();$("who").value=who;$("fnote").value=nt;return}
     if(b&&b.id==="send-order"){
-      var msg="Food & drinks order";var who=$("who").value.trim();if(who)msg+=" ("+who+")";msg+=":";
+      var msg="Snacks & drinks order";var who=$("who").value.trim();if(who)msg+=" ("+who+")";msg+=":";
       SOURCES.forEach(function(S,si){var ls=cart.filter(function(l){return l.s===si});if(!ls.length)return;
         msg+="\n\n\u2014 "+S.who+" \u2014\n"+ls.map(function(l){var p=optPrice(item(l.s,l.c,l.i),l.o);return l.q+" x "+lineName(l)+(p!=null?"  ("+k(p*l.q)+")":"")}).join("\n")});
       var t=total();msg+="\n\nSubtotal: "+k(t.sub)+(t.un?" + items to be priced":"");
