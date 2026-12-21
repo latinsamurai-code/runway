@@ -456,7 +456,7 @@ var ICONS={
  sidemen:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
  share:'<path d="M4 5h16v11H9l-5 4z"/>',
  sos:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.01"/>'};
-function wa(to,msg){var n=to==="mgmt"?CONFIG.waMgmt:to==="staff"?CONFIG.waStaff:CONFIG.waConcierge;return "https://wa.me/"+n+"?text="+encodeURIComponent(msg||"")}
+function wa(to,msg){var n=to==="mgmt"?CONFIG.waMgmt:to==="staff"?CONFIG.waStaff:CONFIG.waConcierge;return "https://wa.me/"+n+"?text="+encodeURIComponent("[RUNWAY] "+(msg||"Hello"))}
 function $(id){return document.getElementById(id)}
 var tabs=document.querySelectorAll("nav button"),secs=document.querySelectorAll("section"),main=document.querySelector("main"),timer;
 tabs.forEach(function(b){b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24">'+ICONS[b.dataset.i||b.dataset.t]+'</svg>')});
