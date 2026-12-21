@@ -146,9 +146,38 @@ input::placeholder{color:#a39b8e}
 .clist .qty button{width:38px;height:36px;font-size:20px}
 .sheet input,.sheet textarea{margin-bottom:14px;padding:12px 2px}
 .sheet textarea{-webkit-user-select:text;user-select:text;font:300 17px var(--sans);width:100%;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);outline:0;resize:none;height:52px}
+
+/* Phone (portrait) */
+.mbar,.tiles{display:none}
+@media (orientation:portrait){
+  nav{display:none}
+  .mbar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;border-bottom:1px solid var(--line);background:var(--bg);flex:none}
+  .mbar .mk{border:0;background:none;color:var(--ink);font:400 22px var(--mark);letter-spacing:.38em;padding:6px 0 6px .38em;position:absolute;left:50%;transform:translateX(-50%)}
+  .mbar .bk{border:0;background:none;color:var(--ink);font:400 15px var(--sans);letter-spacing:.08em;min-height:44px;padding:0 6px;display:flex;align-items:center;gap:6px;visibility:hidden}
+  .mbar .bk.on{visibility:visible}.mbar .sp{width:60px}
+  main{padding:22px 20px 60px}
+  #welcome .hero{margin:-22px -20px 18px;padding:22px 20px;height:clamp(240px,34vh,340px)}#welcome .hero p{display:none}
+  #welcome .hero h2{font-size:40px}
+  #qrs{display:none}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}
+  .tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:112px;padding:16px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
+  .tiles svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;color:var(--ink)}
+  .tiles b{font:400 18px/1.2 var(--sans)}.tiles small{font:300 14px/1.3 var(--sans);color:var(--sub);margin-top:-4px}
+  h2{font-size:40px}
+  .lead{font-size:17px;margin-bottom:22px}
+  #fmenu{grid-template-columns:1fr}
+  .fi{flex-wrap:wrap;padding:10px 0}.fi .t{flex:1 1 100%}.fi .pr{flex:1}
+  .src button{font-size:15px;letter-spacing:.02em;min-height:48px;padding:0 6px}
+  .cats{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px}.cats button{flex:none}
+  .cart{position:sticky;bottom:-60px;background:var(--bg);padding:12px 0 calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--line);margin-bottom:-60px}
+  .cart .go{min-width:0;flex:none;padding:0 18px}.cart .sum small{display:none}
+  .sheet .box{width:100%;max-height:100%;height:100%;padding:26px 20px}.sheet .ops{grid-template-columns:1fr}
+  .choice{grid-template-columns:1fr}.choice .or{padding:2px 0;text-align:center}
+}
 </style>
 </head>
 <body>
+<header class="mbar"><button class="bk" id="mback">&lsaquo; Menu</button><button class="mk" id="mhome">RUNWAY</button><span class="sp"></span></header>
 <nav>
   <div class="mark">RUNWAY</div><div class="cl"></div><div class="place-tag">Sidemen &middot; Bali</div>
   <button data-t="welcome" class="on">Welcome</button>
@@ -166,9 +195,10 @@ input::placeholder{color:#a39b8e}
     <div class="hero">
       <img src="img/welcome.jpg" alt="" id="hero-img" draggable="false">
       <div class="eye">Welcome to Runway</div>
-      <h2>Make yourself at home.</h2>
+      <h2>You’ve landed.<br>Now, slow down.</h2>
       <p>Everything for your stay in one place: breakfast, food, experiences and the Sidemen guide.</p>
     </div>
+    <div class="tiles" id="tiles"></div>
     <div class="wgrid">
       <div>
         <div class="group">
@@ -465,6 +495,20 @@ function show(id){closeSvc();if(window.closePlace)closePlace();tabs.forEach(func
 document.querySelector("nav .mark").onclick=function(){show("welcome")};
 tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);if(b.classList.contains("sos"))setTimeout(function(){var h=document.querySelectorAll("#info .gh")[1];h&&main.scrollTo(0,h.offsetTop-30)},0)}});
 
+// Phone: tiles on welcome, back to menu, browser back
+(function(){
+  var D={breakfast:"Order tomorrow\u2019s plate",info:"Check-out, rules, Wi-Fi",drinks:"Order to the villa",music:"Speaker and TV",go:"Taxi, Grab, transfers",extras:"Massage, yoga, tours",sidemen:"Places nearby",share:"Tell us, tag us"};
+  var h="";tabs.forEach(function(b){var t=b.dataset.t;if(t==="welcome"||b.classList.contains("sos"))return;
+    h+='<button data-t="'+t+'">'+b.querySelector("svg").outerHTML+'<b>'+b.textContent.trim()+'</b><small>'+(D[t]||"")+'</small></button>'});
+  $("tiles").innerHTML=h;
+  $("tiles").onclick=function(e){var b=e.target.closest("button");if(b)go(b.dataset.t)};
+  function go(id){if(id!=="welcome")history.pushState({t:id},"","#"+id);else if(location.hash)history.pushState({t:id},"",location.pathname);show(id)}
+  window.addEventListener("popstate",function(){show((location.hash||"#welcome").slice(1))});
+  $("mhome").onclick=function(){go("welcome")};$("mback").onclick=function(){go("welcome")};
+  var _show=show;show=function(id){_show(id);$("mback").classList.toggle("on",id!=="welcome");window.scrollTo(0,0)};
+  if(location.hash&&document.getElementById(location.hash.slice(1)))show(location.hash.slice(1));
+})();
+
 $("ssid").textContent=CONFIG.wifiName;$("pw").textContent=CONFIG.wifiPass;
 $("wa-concierge").href=wa("concierge","Hi, I'm staying at Runway. ");
 // Grab: open the app; if it isn't installed, go to the App Store instead of the website
@@ -605,7 +649,7 @@ bfRender();
   hero.addEventListener("pointerup",end);hero.addEventListener("pointercancel",end);
   window.resetHero=function(){img.style.transition="object-position 1.2s ease";set(DEF)};
 })();
-function reset(){clearTimeout(timer);timer=setTimeout(function(){show("welcome");window.resetHero&&resetHero()},90000)}
+function reset(){clearTimeout(timer);if(matchMedia("(orientation:portrait)").matches)return;timer=setTimeout(function(){show("welcome");window.resetHero&&resetHero()},90000)}
 ["touchstart","click","scroll"].forEach(function(ev){document.addEventListener(ev,reset,{passive:true})});reset();
 ["gesturestart","gesturechange"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()})});
 function wake(){try{navigator.wakeLock&&navigator.wakeLock.request("screen")}catch(e){}}
