@@ -242,7 +242,6 @@ input::placeholder{color:#a39b8e}
     <div class="group orders" id="plates"><div class="row"><span class="k">No plates yet</span></div></div>
     <div class="gh">Serving time</div>
     <div class="opts" id="times"></div>
-    <button class="pick" id="float-bf" style="margin-top:12px;padding:14px 16px"><h3>Serve it floating in the pool</h3><p>Floating tray and flowers, IDR 350,000</p></button>
     <div class="gh">Your name</div>
     <input id="bwho" placeholder="e.g. Sam">
     <button class="go" id="send-bf" style="width:100%">Send breakfast order</button>
@@ -395,11 +394,6 @@ var SOURCES=[
 ];
 var OR="On request"; // no price set yet
 var SERVICES = [
-  {n:"Floating breakfast",tag:"Your breakfast, served in the pool",
-   d:"Your complimentary breakfast, served on a floating tray in your private pool and decorated with flowers.",
-   inc:["Floating tray","Flower decoration","Your breakfast from our menu"],
-   know:["Breakfast itself is complimentary","The price is for the floating arrangement","Choose it on the Breakfast page, or ask us"],
-   price:"IDR 350,000",unit:"added to your breakfast",msg:"Hi, we'd like our breakfast served floating in the pool. Date / time: "},
   {n:"Balinese massage",tag:"In the villa \u00b7 1 hour",
    d:"A traditional Balinese massage to relax your muscles and refresh your mind, in the comfort of the villa.",
    inc:["1 hour massage","Therapist comes to the villa"],
@@ -439,7 +433,7 @@ var SERVICES = [
    d:"A cozy evening around the fire pit, for relaxing, sharing stories and the quiet of the valley.",
    inc:["Fire lit and looked after by our team"],
    know:["Book by the afternoon","Weather dependent"],
-   price:OR,unit:"Ask the concierge",msg:"Hi, I'd like to book the fire pit. Date / time: "},
+   price:"IDR 150,000",unit:"per evening",msg:"Hi, I'd like to book the fire pit. Date / time: "},
   {n:"Airport transfer",tag:"Private car with driver",
    d:"A private car from Ngurah Rai Airport (DPS) to the villa, or back.",
    inc:["Driver meets you at arrivals"],
@@ -636,7 +630,7 @@ $("add-plate").onclick=function(){
   plates.push((bf.mo==="Omelette"?"Omelette":bf.mo+" "+bf.m.toLowerCase())+" + "+(bf.f==="Fruit juice"?bf.fo+" juice":"Fruit platter"));
   bf.m=bf.mo=bf.f=bf.fo=null;bfRender();
 };
-$("float-bf").onclick=function(){bf.fl=!bf.fl;this.classList.toggle("on",bf.fl)};
+
 $("send-bf").onclick=function(){
   if(!plates.length){alert("Please add at least one plate.");return}
   if(!bf.t){alert("Please choose a serving time.");return}
