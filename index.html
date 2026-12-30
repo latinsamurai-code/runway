@@ -369,7 +369,7 @@ var MEX=[["Chicken",100],["Carne asada",125],["Carnitas",120],["Chilli con carne
 var WINE=["Hatten Aga Shiraz","Two Islands Shiraz","Hatten Aga Muscat","Two Islands Chardonnay / Sauvignon Blanc"];
 var SOURCES=[
  {id:"runway",name:"From Runway",who:"Runway",note:"Prepared by our team at the villa.",cats:[
-  {n:"Drinks & snacks",i:[["Mineral water (bottle)","",null],["Bintang beer","",null],["Fresh coconut","",null],["Iced tea","",null],["Balinese coffee","",null],["Chips & peanuts","",null],["Fruit plate","",null],["Toast & jam","",null]]}]},
+  {n:"Drinks & snacks",i:[["Mineral water","1.5 litre bottle",15],["Bintang beer","",55],["Fresh coconut","",45],["Iced tea","",20],["Coca-Cola","",20],["Sprite","",20],["Balinese coffee","",15],["Chips & peanuts","Priced by portion size",null]]}]},
  {id:"warung",hidden:true,name:"Local warung",who:"Warung D\u2019Umbung",note:"Warung D\u2019Umbung \u00b7 Balinese home cooking from the village \u00b7 Delivery IDR 20,000",fee:20,cats:[
   {n:"Main course",i:[["Fried rice","Indonesian style",45,PROT],["Fried noodle","Homemade spices",45,PROT],["Soup noodle","Indonesian flavour soup",40,PROT],["Chicken satay","With peanut sauce",40],["Capcay","Vegetable soup",40,["Chicken","Pork"]],["Ayam sayur","Fried chicken, choy sum soup",45],["Fuyung hay","Local omelette with vegetables",40,PROT],["Balinese fried chicken","With rice and spicy sauce",45]]},
   {n:"Small plates & drinks",i:[["Fried tempe / tofu","With Balinese spicy sauce",20,["Tempe","Tofu"]],["Pisang goreng","Fried banana",15],["Balinese coffee","",7],["Tea","",7,HOTICE],["Orange","",10,HOTICE],["Soda / beer","Ask our staff",null]]}]},
@@ -532,7 +532,7 @@ SOURCES=SOURCES.filter(function(x){return !x.hidden});
 (function(){
   var cur=0, curCat=0, grp="Food", cart=[]; // cart: {s,c,i,o,q}
   function src(){return SOURCES[cur]}
-  function k(n){return n==null?"\u2014":"IDR "+(n*1000).toLocaleString("en-US")}
+  function k(n){return n==null?"Ask":"IDR "+(n*1000).toLocaleString("en-US")}
   function item(si,ci,ii){return SOURCES[si].cats[ci].i[ii]}
   function optPrice(it,o){if(o==null)return it[2];var op=it[3][o];return Array.isArray(op)?op[1]:it[2]}
   function optName(it,o){if(o==null)return "";var op=it[3][o];return Array.isArray(op)?op[0]:op}
